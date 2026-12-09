@@ -38,28 +38,28 @@ const featuredWork = (discipline: Discipline): PortfolioWork[]=>projectsForDisci
 }));
 
 export const disciplinePortfolios: Record<Discipline, DisciplineContent> = {
-  engineering: {
-    label: 'Engineering portfolio',
+  software: {
+    label: 'Software development portfolio',
     role: 'Software engineer & product builder',
     introduction: 'I turn complex workflows into dependable web products, backend systems, and APIs that feel simple to use.',
     contactCopy: 'Have a product to build, a system to improve, or a technical problem to work through? Let\'s find a useful starting point.',
     statement: 'Good software makes complex things feel simple.',
-    statementCopy: 'I connect practical engineering with a clear understanding of the people using it. From the data layer to the final interaction, usefulness comes first.',
+    statementCopy: 'I connect practical software with a clear understanding of the people using it. From the data layer to the final interaction, usefulness comes first.',
     capabilities: [
-      {title: 'Product engineering.', detail: 'Web applications & platforms', description: 'Shape an idea into a clear, usable web product, with the workflows and foundations it needs to grow.'},
+      {title: 'Product software.', detail: 'Web applications & platforms', description: 'Shape an idea into a clear, usable web product, with the workflows and foundations it needs to grow.'},
       {title: 'Backend systems.', detail: 'APIs, integrations & data', description: 'Connect the moving parts: application logic, databases, authentication, and the services behind the experience.'},
       {title: 'Technical strategy.', detail: 'Architecture & practical guidance', description: 'Make considered technical decisions, understand constraints, and plan the next useful step.'},
     ],
     focus: ['Laravel', 'Web applications', 'APIs', 'Authentication', 'Product thinking'],
-    workHeading: 'Useful products.\nThoughtful engineering.',
+    workHeading: 'Useful products.\nThoughtful software.',
     workDescription: 'A selection of platform, backend, and workflow projects. Open a project for its scope, approach, and links to the live product or source.',
-    work: featuredWork('engineering'),
+    work: featuredWork('software'),
     approaches: [
       {title: 'Start with understanding', quote: 'Before choosing the technology, understand the people and the problem.', detail: 'Clarify the goal, the constraints, and the decisions the product needs to support.'},
       {title: 'Build with intention', quote: 'The best solution is the one people can understand, trust, and use.', detail: 'Keep the experience clear and the underlying systems dependable.'},
       {title: 'Keep learning', quote: 'A product is a conversation. Build, listen, and make the next version better.', detail: 'Use real feedback to decide what deserves attention next.'},
     ],
-    enquiry: 'Engineering project',
+    enquiry: 'Software development project',
   },
   marketing: {
     label: 'Marketing portfolio',

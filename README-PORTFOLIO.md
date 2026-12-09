@@ -12,7 +12,7 @@ npm run build
 
 ## Site structure
 
-- Home, About, Engineering, Marketing, Portfolio Explorer, Speaking, Blog, Events, Booking and Contact.
+- Home, About, Software, Marketing, Portfolio Explorer, Speaking, Blog, Events, Booking and Contact.
 - Filterable, searchable project gallery with verified public project links.
 - Mobile navigation, subtle entrance animations, reduced-motion support, responsive layouts and accessible labels.
 - Blog article routes and events are presently **curated local TypeScript content**, not a CMS. Editorial draft labels are intentional.
@@ -57,17 +57,17 @@ Identity, messaging, colors, social links, and page metadata live in `src/brand/
 
 ## Discipline portfolios
 
-`/engineering` and `/marketing` now use the video-inspired portfolio layout in `src/components/DisciplinePortfolio.tsx`, with separate content in `src/portfolioData.ts`. The pages reuse the shared brand palette, navigation, and logos. Project visuals are illustrative, and marketing presents three connected focus areas within GleegX Media rather than inventing additional clients or results.
+`/software` and `/marketing` now use the video-inspired portfolio layout in `src/components/DisciplinePortfolio.tsx`, with separate content in `src/portfolioData.ts`. The pages reuse the shared brand palette, navigation, and logos. Project visuals are illustrative, and marketing presents three connected focus areas within GleegX Media rather than inventing additional clients or results.
 
 The project form prepares a brief locally. Visitors can download it and choose a contact method; when `VITE_CONTACT_EMAIL` is set, they can open a prefilled email. The form does not send messages or claim server-side delivery.
 
 ## Project collections and expanded details
 
-Each discipline portfolio keeps three featured cards. `View all projects` opens `/engineering/projects` or `/marketing/projects`; selecting any card opens `/<discipline>/projects/<slug>`. Collections include featured and additional work, with search, Featured/More work filters, and preserved filters when returning from a detail page. The general `/portfolio` and homepage project links also open internal details first.
+Each discipline portfolio keeps three featured cards. `View all projects` opens `/software/projects` or `/marketing/projects`; selecting any card opens `/<discipline>/projects/<slug>`. Collections include featured and additional work, with search, Featured/More work filters, and preserved filters when returning from a detail page. The general `/portfolio` and homepage project links also open internal details first.
 
-`src/projectCatalog.ts` holds the case-study catalog, featured selection, scope, approach, parent relationships, and route helpers. `src/data.ts` holds the six original project records and their stable slugs. Engineering currently has five projects; marketing includes GleegX Media and three explicitly labeled focus studies within that project. Add genuine projects to the source records and catalog rather than duplicating cards in the page components.
+`src/projectCatalog.ts` holds the case-study catalog, featured selection, scope, approach, parent relationships, and route helpers. `src/data.ts` holds the six original project records and their stable slugs. Software currently has five projects; marketing includes GleegX Media and three explicitly labeled focus studies within that project. Add genuine projects to the source records and catalog rather than duplicating cards in the page components.
 
-Expanded pages include context, scope, approach, focus areas, external resources, related work from the same discipline, and a project-not-found state for invalid slugs. `src/components/ProjectPages.tsx` renders collections and details; `ProjectVisual.tsx` reuses the illustrative previews. Browser links use `/engineering/projects/...` or `/marketing/projects/...`.
+Expanded pages include context, scope, approach, focus areas, external resources, related work from the same discipline, and a project-not-found state for invalid slugs. `src/components/ProjectPages.tsx` renders collections and details; `ProjectVisual.tsx` reuses the illustrative previews. Browser links use `/software/projects/...` or `/marketing/projects/...`.
 
 ## Courses, cohorts, and digital products
 
@@ -92,7 +92,7 @@ or certification. Confirmed appointments are managed separately by the shared AP
 Resetting dashboard preferences and saved items does not cancel appointments.
 
 Every route, including dashboard pages, renders the same homepage footer from
-`Footer.tsx`. Engineering, marketing, their project collections, and detail pages
+`Footer.tsx`. Software, marketing, their project collections, and detail pages
 use white surfaces with navy text and blue accents.
 
 ## Shared booking and schedule

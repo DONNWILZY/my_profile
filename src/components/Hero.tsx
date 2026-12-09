@@ -30,20 +30,20 @@ export default function Hero(){
         <div className="meeting-content">
           <span className="meeting-kicker">Open to conversations</span>
           <h2>Your next idea.<br/>Our next conversation.</h2>
-          <p>Engineering, growth, or something new. Tell me what you have in mind.</p>
+          <p>Software development, growth, or something new. Tell me what you have in mind.</p>
           <div className="meeting-bottom"><Link to="/book">Book a session</Link></div>
         </div>
       </div>
       <div className="workflow-disciplines">
         <div className="discipline-heading"><strong>3</strong><span>CONNECTED<br/>DISCIPLINES</span></div>
-        <p>Engineering.<br/>Marketing.<br/>Speaking.</p>
+        <p>Software development.<br/>Marketing.<br/>Speaking.</p>
         <span>Different perspectives.<br/>One thoughtful approach.</span>
       </div>
       <div className={'workflow-photos'+(paused?' is-paused':'')} role="region" aria-label={`Photos of ${brand.fullName}`}><div className="photo-stage">{photographs.map((photo,i)=><figure className={'rotating-photo photo-'+i} key={i}><div className="photo-card-heading"><span>{brand.name}, beyond the screen</span></div><img className={photo.className} src={photo.src} alt={i===2?'':i===0?`${brand.fullName} outdoors in traditional attire`:`Portrait of ${brand.fullName}`} fetchPriority={i===0?'high':'auto'}/><figcaption>{photo.label}<span>0{i+1} / 03</span></figcaption></figure>)}</div><div className="photo-gallery-bottom"><span>Different moments. Same me.</span><button type="button" onClick={()=>setPaused(!paused)} aria-label={paused?'Play photo animation':'Pause photo animation'} aria-pressed={paused}>{paused?'Play':'Pause'}</button></div></div>
       <div className="workflow-shortcuts">
         <div><h2>From idea to impact.</h2><p>Find the right starting point.</p></div>
         <nav className="shortcut-links" aria-label="Explore my services">
-          <Link to="/engineering">Engineering</Link>
+          <Link to="/software">Software development</Link>
           <Link to="/marketing">Marketing</Link>
           <Link to="/speaking">Speaking</Link>
         </nav>

@@ -4,7 +4,7 @@ export type Course = {
   slug: string;
   title: string;
   summary: string;
-  discipline: 'Engineering' | 'Marketing' | 'Communication';
+  discipline: 'Software Development' | 'Marketing' | 'Communication';
   format: CourseFormat;
   level: string;
   mark: string;
@@ -33,10 +33,10 @@ export const courses: Course[] = [
   {
     slug: 'web-development-foundations', title: 'Web Development Foundations',
     summary: 'Go from understanding the web to planning and building a useful, responsive project.',
-    discipline: 'Engineering', format: 'individual', level: 'Beginner', mark: 'WEB',
+    discipline: 'Software Development', format: 'individual', level: 'Beginner', mark: 'WEB',
     overview: 'An upcoming individual course for people who want a practical starting point in web development. The proposed outline connects the basics of an interface with the systems behind it, using a small project as a thread throughout.',
     outcomes: ['Explain how a web application fits together.', 'Build a responsive page with clear structure and accessible controls.', 'Work with forms, data, and basic API concepts.', 'Present a small project and a plan for improving it.'],
-    audience: ['People starting their journey in software engineering.', 'Creators who want to understand how their website works.'],
+    audience: ['People starting their journey in software development.', 'Creators who want to understand how their website works.'],
     requirements: ['Access to a laptop and a reliable internet connection.', 'Comfort using a browser and managing files. No coding experience required.'],
     modules: webModules, relatedSlug: 'web-development-cohort',
   },
@@ -68,7 +68,7 @@ export const courses: Course[] = [
   {
     slug: 'web-development-cohort', title: 'Web Development Cohort',
     summary: 'Build alongside a learning group, with shared milestones and project review sessions.',
-    discipline: 'Engineering', format: 'cohort', level: 'Beginner', mark: 'BUILD',
+    discipline: 'Software Development', format: 'cohort', level: 'Beginner', mark: 'BUILD',
     overview: 'A planned batch training format based on Web Development Foundations. Learn with a group through guided sessions, practice tasks, and a shared project rhythm. Batch dates, delivery arrangements, and fees will be confirmed before enrollment opens.',
     outcomes: ['Practice web fundamentals through a guided project.', 'Share progress and questions with a learning group.', 'Use review sessions to improve your work.', 'Prepare a project walkthrough and next-step learning plan.'],
     audience: ['Beginners who prefer a structured group learning experience.', 'Teams or communities interested in a dedicated training batch.'],

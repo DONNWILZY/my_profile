@@ -5,7 +5,7 @@ import {useDashboard} from '../dashboard/DashboardProvider';
 import './offerings.css';
 
 const email = (import.meta.env.VITE_CONTACT_EMAIL as string | undefined)?.trim() || '';
-const topics = ['Project collaboration', 'Software engineering', 'Digital marketing consultancy', 'Public speaking', 'Courses', 'Cohort training', 'Digital products', 'Booking', 'General enquiry'];
+const topics = ['Project collaboration', 'Software development', 'Digital marketing consultancy', 'Public speaking', 'Courses', 'Cohort training', 'Digital products', 'Booking', 'General enquiry'];
 
 export default function ContactPage() {
   const {saveEnquiry, storageWarning} = useDashboard();

@@ -16,7 +16,7 @@ test('standard frontend URLs support direct loading, queries and refresh without
   });
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const base = `http://127.0.0.1:${server.address().port}`;
-  for (const route of ['/speaking', '/courses?format=cohort', '/engineering/projects/my-lpg-hub', '/dashboard/bookings/']) {
+  for (const route of ['/speaking', '/courses?format=cohort', '/software/projects/my-lpg-hub', '/dashboard/bookings/']) {
     const response = await fetch(`${base}${route}`);
     assert.equal(response.status, 200, route);
     assert.match(response.headers.get('content-type'), /text\/html/);

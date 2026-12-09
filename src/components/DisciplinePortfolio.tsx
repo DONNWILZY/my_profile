@@ -28,7 +28,7 @@ export default function DisciplinePortfolio({discipline}: {discipline: Disciplin
   const [senderEmail, setSenderEmail] = useState('');
   const [message, setMessage] = useState('');
   const [firstName, ...otherNames] = brand.fullName.split(' ');
-  const otherDiscipline = discipline === 'engineering' ? 'marketing' : 'engineering';
+  const otherDiscipline = discipline === 'software' ? 'marketing' : 'software';
   const workCount = new Set(data.work.map(work=>work.project.link)).size;
   const scrollTo = (section: string)=>document.getElementById(`${discipline}-${section}`)?.scrollIntoView({behavior: reduced ? 'instant' : 'smooth', block:'start'});
 
@@ -44,7 +44,7 @@ export default function DisciplinePortfolio({discipline}: {discipline: Disciplin
     event.preventDefault();
     const brief = `${data.enquiry}\n\nName: ${name.trim()}\nEmail: ${senderEmail.trim()}\n\nProject details:\n${message.trim()}`;
     setPreparedBrief(brief);
-    saveEnquiry({topic: discipline === 'engineering' ? 'Software engineering' : 'Digital marketing consultancy', item: data.enquiry, message: brief});
+    saveEnquiry({topic: discipline === 'software' ? 'Software development' : 'Digital marketing consultancy', item: data.enquiry, message: brief});
   };
 
   return <article className={`discipline-portfolio discipline-${discipline}`}>

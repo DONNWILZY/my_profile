@@ -1,6 +1,6 @@
 import {projects, type Project} from './data';
 
-export type Discipline = 'engineering' | 'marketing';
+export type Discipline = 'software' | 'marketing';
 export type PreviewKind = 'marketplace' | 'auth' | 'booking' | 'search' | 'content' | 'campaign';
 export type CaseStudySection = {title: string; description: string};
 export type ProjectCaseStudy = {
@@ -30,12 +30,12 @@ const project = (slug: string)=>{
 
 export const projectCaseStudies: ProjectCaseStudy[] = [
   {
-    slug:'my-lpg-hub', discipline:'engineering', title:'My LPG Hub', featuredTitle:'My LPG Hub.',
+    slug:'my-lpg-hub', discipline:'software', title:'My LPG Hub', featuredTitle:'My LPG Hub.',
     category:'Product, Marketplace', summary:'An LPG marketplace connecting vendors, customers, and delivery operations.',
     preview:'marketplace', project:project('my-lpg-hub'), featured:true, kind:'Project',
     overview:[
       'My LPG Hub brings the different sides of an LPG marketplace into one digital experience. Its scope connects the people looking for a refill with vendors and the delivery operations behind the service.',
-      'The engineering focus is the relationship between those journeys: a useful customer experience depends on the information and operational steps that support it.',
+      'The software focus is the relationship between those journeys: a useful customer experience depends on the information and operational steps that support it.',
     ],
     focus:['Marketplace','Laravel','Operations'],
     scope:[
@@ -51,7 +51,7 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
     exploration:'Visit the live marketplace to explore its public experience and how the product presents its service.',
   },
   {
-    slug:'authentication-verification', discipline:'engineering', title:'Authentication & Verification', featuredTitle:'Authentication\n& Verification.',
+    slug:'authentication-verification', discipline:'software', title:'Authentication & Verification', featuredTitle:'Authentication\n& Verification.',
     category:'Backend, Security', summary:'Sign-up, sign-in, and email verification flows for a dependable first interaction.',
     preview:'auth', project:project('authentication-verification'), featured:true, kind:'Project',
     overview:[
@@ -72,7 +72,7 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
     exploration:'The source repository is the best place to inspect the implementation and the authentication flows included in this project.',
   },
   {
-    slug:'booking-system', discipline:'engineering', title:'Booking System', featuredTitle:'Booking\nSystem.',
+    slug:'booking-system', discipline:'software', title:'Booking System', featuredTitle:'Booking\nSystem.',
     category:'Web, Workflow', summary:'An appointment interface exploring the steps from choosing a date to making a booking.',
     preview:'booking', project:project('booking-system'), featured:true, kind:'Project',
     overview:[
@@ -93,7 +93,7 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
     exploration:'Explore the repository for the interface and workflow experiment. This case study does not represent a live appointment provider.',
   },
   {
-    slug:'raywills-career', discipline:'engineering', title:'Raywills Career', category:'Product, Career platform',
+    slug:'raywills-career', discipline:'software', title:'Raywills Career', category:'Product, Career platform',
     summary:'A career and skills platform connecting talent, hiring, and professional learning.',
     preview:'marketplace', project:project('raywills-career'), featured:false, kind:'Project',
     overview:[
@@ -114,12 +114,12 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
     exploration:'Visit Raywills Career to explore the public platform and its current presentation of career and learning opportunities.',
   },
   {
-    slug:'gleegx-tv', discipline:'engineering', title:'GleegX TV', category:'Publishing, Backend',
+    slug:'gleegx-tv', discipline:'software', title:'GleegX TV', category:'Publishing, Backend',
     summary:'A digital content-platform project exploring publishing and backend workflows.',
     preview:'content', project:project('gleegx-tv'), featured:false, kind:'Project',
     overview:[
       'GleegX TV is a content-platform project exploring the connection between publishing and the backend workflows that support a digital content experience.',
-      'Its engineering focus sits behind the visible content: how a web application organizes publishing activity and supports the experience around it.',
+      'Its software focus sits behind the visible content: how a web application organizes publishing activity and supports the experience around it.',
     ],
     focus:['Content','Web application','Backend'],
     scope:[
@@ -222,10 +222,10 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
 
 export const projectCollectionPath = (discipline: Discipline)=>`/${discipline}/projects`;
 export const projectDetailsPath = (discipline: Discipline, slug: string)=>`${projectCollectionPath(discipline)}/${slug}`;
-export const baseProjectDetailsPath = (item: Project)=>projectDetailsPath(item.category === 'Growth' ? 'marketing' : 'engineering', item.slug);
+export const baseProjectDetailsPath = (item: Project)=>projectDetailsPath(item.category === 'Growth' ? 'marketing' : 'software', item.slug);
 export const projectsForDiscipline = (discipline: Discipline)=>projectCaseStudies.filter(item=>item.discipline === discipline);
 export const findCaseStudy = (discipline: Discipline, slug?: string)=>projectCaseStudies.find(item=>item.discipline === discipline && item.slug === slug);
 export const caseStudyForPath = (pathname: string)=>{
-  const match = /^\/(engineering|marketing)\/projects\/([^/]+)\/?$/.exec(pathname);
+  const match = /^\/(software|marketing)\/projects\/([^/]+)\/?$/.exec(pathname);
   return match ? findCaseStudy(match[1] as Discipline, match[2]) : undefined;
 };

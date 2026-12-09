@@ -122,7 +122,7 @@ export function DigitalProductDetails() {
           <p className="offering-eyebrow">At a glance</p><h2>{product.category === 'Resource' ? 'Start with the right questions.' : 'Explore it for yourself.'}</h2>
           <dl className="offering-facts"><div><dt>Type</dt><dd>{product.category}</dd></div><div><dt>Access</dt><dd>{product.status}</dd></div>{product.fileLabel && <div><dt>Format</dt><dd>{product.fileLabel}</dd></div>}</dl>
           <h3>Who it is for</h3><p>{product.audience}</p>
-          {product.projectSlug && <Link className="offering-card-link" to={`/engineering/projects/${product.projectSlug}`}>Read the engineering case study</Link>}
+          {product.projectSlug && <Link className="offering-card-link" to={`/software/projects/${product.projectSlug}`}>Read the software case study</Link>}
           {product.download && <p>You can copy, edit, and reuse this worksheet for your own project planning.</p>}
         </aside>
       </div>

@@ -4,7 +4,7 @@
   "initials": "EG",
   "tagline": "Build with purpose. Grow with intention.",
   "description": "Effiong Godswill is a software engineer, digital marketing strategist, and public speaker connecting technology, storytelling, and business growth.",
-  "shortDescription": "Engineering, growth, and ideas that move people forward.",
+  "shortDescription": "Software, growth, and ideas that move people forward.",
   "location": "Nigeria",
   "locationLine": "Based in Nigeria. Working globally.",
   "footerHeadline": "Let's build something valuable.",
@@ -63,16 +63,16 @@
   ],
   "pages": {
     "/": {
-      "title": "Engineering, Growth & Speaking",
-      "description": "Explore Effiong Godswill's work in software engineering, digital marketing, speaking, courses, and cohort training."
+      "title": "Software, Growth & Speaking",
+      "description": "Explore Effiong Godswill's work in software software, digital marketing, speaking, courses, and cohort training."
     },
     "/about": {
       "title": "About",
       "description": "Meet Effiong Godswill and explore the values, experience, and approach behind the work."
     },
-    "/engineering": {
-      "title": "Engineering Portfolio",
-      "description": "Explore software engineering, backend systems, and digital product projects by Effiong Godswill."
+    "/software": {
+      "title": "Software Portfolio",
+      "description": "Explore software software, backend systems, and digital product projects by Effiong Godswill."
     },
     "/marketing": {
       "title": "Marketing Portfolio",
@@ -80,7 +80,7 @@
     },
     "/portfolio": {
       "title": "Portfolio",
-      "description": "Selected projects across software engineering, digital products, and growth."
+      "description": "Selected projects across software software, digital products, and growth."
     },
     "/speaking": {
       "title": "Speaking",
@@ -118,9 +118,9 @@
       "title": "Sign up",
       "description": "Create your Godswill account when registration launches."
     },
-    "/engineering/projects": {
-      "title": "Engineering Projects",
-      "description": "Explore software engineering projects, including platform development, authentication, booking, and publishing."
+    "/software/projects": {
+      "title": "Software Projects",
+      "description": "Explore software software projects, including platform development, authentication, booking, and publishing."
     },
     "/marketing/projects": {
       "title": "Marketing Projects",

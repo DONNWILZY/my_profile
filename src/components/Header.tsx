@@ -6,7 +6,7 @@ import BrandLogo from './BrandLogo';
 import './navigation.css';
 
 const groups = [
-  {label:'Services', links:[['/engineering','Software engineering'],['/marketing','Digital marketing'],['/speaking','Speaking & workshops'],['/courses','Courses'],['/digital-products','Digital products']]},
+  {label:'Services', links:[['/software','Software development'],['/marketing','Digital marketing'],['/speaking','Speaking & workshops'],['/courses','Courses'],['/digital-products','Digital products']]},
   {label:'Insights', links:[['/blog','Blog'],['/events','Events'],['/community','Community'],['/dashboard','My dashboard']]},
 ];
 

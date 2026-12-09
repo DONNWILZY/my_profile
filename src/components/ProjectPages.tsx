@@ -4,7 +4,7 @@ import ProjectVisual from './ProjectVisual';
 import PlatformSaveButton from '../dashboard/PlatformSaveButton';
 import './project-pages.css';
 
-const disciplineName = (discipline: Discipline)=>discipline === 'engineering' ? 'Engineering' : 'Marketing';
+const disciplineName = (discipline: Discipline)=>discipline === 'software' ? 'Software development' : 'Marketing';
 
 function ProjectCaseCard({project, from}: {project: ProjectCaseStudy; from: string}){
   return <Link className="collection-project-card" to={projectDetailsPath(project.discipline,project.slug)} state={{from}}>
@@ -39,11 +39,11 @@ export function ProjectCollection({discipline}: {discipline: Discipline}){
   return <div className="project-pages project-collection">
     <div className="discipline-inner">
       <nav className="project-breadcrumb" aria-label="Breadcrumb"><Link to={`/${discipline}`}>{disciplineName(discipline)} portfolio</Link><span aria-hidden="true">/</span><span aria-current="page">Projects</span></nav>
-      <header className="project-collection-heading"><p className="discipline-kicker">The project collection</p><h1>{discipline === 'engineering' ? <>All engineering<br/>projects<span>.</span></> : <>Marketing work,<br/>in context<span>.</span></>}</h1><p>{discipline === 'engineering' ? 'Explore the featured projects and more work across products, backend systems, and publishing.' : 'Explore GleegX Media and the connected focus studies behind the featured marketing work.'}</p><Link to={`/${discipline}`} className="discipline-text-link">Back to {discipline} portfolio</Link></header>
+      <header className="project-collection-heading"><p className="discipline-kicker">The project collection</p><h1>{discipline === 'software' ? <>All software<br/>projects<span>.</span></> : <>Marketing work,<br/>in context<span>.</span></>}</h1><p>{discipline === 'software' ? 'Explore the featured projects and more work across products, backend systems, and publishing.' : 'Explore GleegX Media and the connected focus studies behind the featured marketing work.'}</p><Link to={`/${discipline}`} className="discipline-text-link">Back to {discipline} portfolio</Link></header>
       <div className="project-collection-toolbar"><div className="project-view-filters" role="group" aria-label="Filter projects">{filters.map(filter=><button type="button" key={filter.value} aria-pressed={view===filter.value} onClick={()=>update('view',filter.value)}>{filter.label}<span>{filter.count}</span></button>)}</div><label className="project-search"><span>Search projects</span><input type="search" value={query} onChange={event=>update('q',event.target.value)} placeholder="Search by project, focus, or skill"/></label></div>
       <div className="project-result-summary"><p role="status" aria-live="polite">{visible.length} {visible.length===1?'result':'results'}{query.trim()&&<> for &ldquo;{query.trim()}&rdquo;</>}</p>{(query||view!=='all')&&<button type="button" onClick={clearFilters}>Clear filters</button>}</div>
       {visible.length ? <div className="project-collection-grid">{visible.map(project=><ProjectCaseCard project={project} from={from} key={project.slug}/>)}</div> : <div className="project-empty-state"><h2>No matching work found.</h2><p>Try a different search or clear the filters to see the whole collection.</p><button type="button" onClick={clearFilters}>Show all work</button></div>}
-      <div className="project-collection-bottom"><p>Have a project of your own in mind?</p><Link to="/contact" className="project-primary-link">Let's talk about it</Link><Link to={`/${discipline === 'engineering' ? 'marketing' : 'engineering'}/projects`} className="project-secondary-link">Explore {discipline === 'engineering' ? 'marketing' : 'engineering'} projects</Link></div>
+      <div className="project-collection-bottom"><p>Have a project of your own in mind?</p><Link to="/contact" className="project-primary-link">Let's talk about it</Link><Link to={`/${discipline === 'software' ? 'marketing' : 'software'}/projects`} className="project-secondary-link">Explore {discipline === 'software' ? 'marketing' : 'software'} projects</Link></div>
     </div>
   </div>;
 }

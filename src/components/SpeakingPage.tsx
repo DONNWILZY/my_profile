@@ -22,20 +22,20 @@ const photos = {
 };
 
 const conversations = [
-  {category: 'Engineering', title: 'Building products people can actually use.', copy: 'From an early idea to a useful digital experience, with people at the centre.', image: photos.building},
-  {category: 'Growth', title: 'Where good products meet meaningful growth.', copy: 'Connecting engineering, marketing, and a clearer understanding of your audience.', image: photos.discussion},
+  {category: 'Software Development', title: 'Building products people can actually use.', copy: 'From an early idea to a useful digital experience, with people at the centre.', image: photos.building},
+  {category: 'Growth', title: 'Where good products meet meaningful growth.', copy: 'Connecting software, marketing, and a clearer understanding of your audience.', image: photos.discussion},
   {category: 'Community', title: 'Turning digital skills into possibilities.', copy: 'A practical conversation about learning, careers, and creating opportunities.', image: photos.collaboration},
 ];
 
 const formats = [
-  {name: 'Conference talks', label: 'A perspective for your stage.', copy: 'A focused talk shaped around your event theme, audience, and the ideas you want people to take away. Topics span product engineering, digital growth, and careers in technology.'},
+  {name: 'Conference talks', label: 'A perspective for your stage.', copy: 'A focused talk shaped around your event theme, audience, and the ideas you want people to take away. Topics span product software, digital growth, and careers in technology.'},
   {name: 'Panels & conversations', label: 'Make room for different perspectives.', copy: 'Thoughtful contributions to moderated panels, interviews, and open conversations about building products, growing brands, and working across disciplines.'},
   {name: 'Practical workshops', label: 'Give an idea room to become a skill.', copy: 'An interactive session with a clear learning goal, guided discussion, and practical activities. We can agree on the level, format, and materials around your audience.'},
   {name: 'Community sessions', label: 'Useful conversations, closer to people.', copy: 'Sessions for student groups, developer communities, and career networks exploring digital skills, finding direction, and learning through collaboration.'},
 ];
 
 const topics = [
-  {category: 'Technology & products', title: 'Build with purpose.', copy: 'Software engineering, product thinking, and making complex digital experiences feel simple.', image: photos.learning, tags: ['Product thinking', 'Engineering']},
+  {category: 'Technology & products', title: 'Build with purpose.', copy: 'Software development, product thinking, and making complex digital experiences feel simple.', image: photos.learning, tags: ['Product thinking', 'Software Development']},
   {category: 'Marketing & growth', title: 'Connect ideas to people.', copy: 'Digital strategy, discoverability, useful content, and bringing products to the right audience.', image: photos.discussion, tags: ['Digital strategy', 'Growth']},
   {category: 'Skills & community', title: 'Create your next possibility.', copy: 'Digital skills, careers in technology, and the communities that help people keep learning.', image: photos.collaboration, tags: ['Digital skills', 'Community']},
 ];

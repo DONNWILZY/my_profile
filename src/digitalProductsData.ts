@@ -24,13 +24,13 @@ export const digitalProducts: DigitalProduct[] = [
     preview: 'lpg',
     description: [
       'My LPG Hub brings the moving parts of an LPG marketplace into a shared digital experience. It connects the needs of customers with the vendors and delivery operations that serve them.',
-      'Explore the platform directly, or read the engineering case study for more context on the product and its scope.',
+      'Explore the platform directly, or read the software case study for more context on the product and its scope.',
     ],
     audience: 'LPG customers, vendors, and teams working across LPG distribution and delivery.',
     features: [
       {title: 'Marketplace experience', description: 'A focused space for connecting LPG demand with service providers.'},
       {title: 'Connected operations', description: 'A product direction that considers customers, vendors, and delivery together.'},
-      {title: 'Product context', description: 'A dedicated case study explores the problem, scope, and engineering approach.'},
+      {title:'Product context', description:'A dedicated case study explores the problem, scope, and software approach.'},
     ],
     website: 'https://mylpg.site/',
     projectSlug: 'my-lpg-hub',
@@ -44,7 +44,7 @@ export const digitalProducts: DigitalProduct[] = [
     preview: 'career',
     description: [
       'Raywills Career explores how a digital platform can connect professional development with access to opportunity. Its focus brings talent, hiring, and learning into the same product conversation.',
-      'Visit the platform to explore its current experience. The engineering case study provides a closer look at the project and its underlying product focus.',
+      'Visit the platform to explore its current experience. The software case study provides a closer look at the project and its underlying product focus.',
     ],
     audience: 'People developing their careers and teams connecting with professional talent.',
     features: [

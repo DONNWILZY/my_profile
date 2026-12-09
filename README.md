@@ -8,7 +8,7 @@
 
 **I build dependable software and turn ideas into products people can use.**
 
-Based in Nigeria 🇳🇬 · Interested in backend systems, product engineering, and digital growth
+Based in Nigeria 🇳🇬 · Interested in backend systems, product software, and digital growth
 
 [![GitHub](https://img.shields.io/badge/GitHub-DONNWILZY-1D4ED8?style=for-the-badge&logo=github&logoColor=white)](https://github.com/DONNWILZY)
 [![GleegX](https://img.shields.io/badge/Explore-GleegX-0A1F44?style=for-the-badge&logo=googlechrome&logoColor=white)](https://www.gleegx.com/)
@@ -21,9 +21,9 @@ Based in Nigeria 🇳🇬 · Interested in backend systems, product engineering,
 
 I'm a **software developer and digital product enthusiast** with hands-on experience building web applications, backend APIs, authentication flows, and database-driven services.
 
-My work sits at the intersection of **engineering, product thinking, and growth**. I care about systems that are secure, maintainable, and useful—not just code that runs.
+My work sits at the intersection of **software, product thinking, and growth**. I care about systems that are secure, maintainable, and useful—not just code that runs.
 
-<img src="./assets/pillars.svg" alt="Engineering: APIs, authentication, payments, data modeling and database reliability. Products: web platforms, content tools, booking flows and fintech applications. Growth: digital marketing, SEO, user acquisition and visibility. Collaboration: open to impactful software and product collaborations." width="100%" />
+<img src="./assets/pillars.svg" alt="Software: APIs, authentication, payments, data modeling and database reliability. Products: web platforms, content tools, booking flows and fintech applications. Growth: digital marketing, SEO, user acquisition and visibility. Collaboration: open to impactful software and product collaborations." width="100%" />
 
 <img src="./assets/divider.svg" alt="" width="100%" />
 

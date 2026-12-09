@@ -22,7 +22,7 @@ export default function HomeIntroduction(){
         <p className="introduction-description">I'm a software engineer, digital marketing strategist, and public speaker. I connect technology and storytelling to turn complex ideas into experiences people can use.</p>
         <p className="introduction-description">Whether I'm building a product, shaping a growth strategy, or sharing what I've learned, I start with the people it needs to serve.</p>
         <nav className="introduction-expertise" aria-label="Explore my areas of work">
-          <Link to="/engineering">Engineering</Link>
+          <Link to="/software">Software development</Link>
           <Link to="/marketing">Digital marketing</Link>
           <Link to="/speaking">Speaking</Link>
         </nav>
