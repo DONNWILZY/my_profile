@@ -105,6 +105,30 @@ export const posts: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: 'cybersecurity-habits-for-teams',
+    title: 'Cybersecurity habits every team should build',
+    category: 'Cybersecurity',
+    date: 'Editorial draft',
+    excerpt: 'Small, repeatable practices that protect people and data before an incident happens.',
+    body: 'Security is a set of habits, not a one-time project. Strong passwords, multi-factor authentication, regular updates, and clear reporting channels reduce risk far more than any single tool. Train people to spot problems early and make it easy to ask for help.',
+  },
+  {
+    slug: 'first-year-developer-plan',
+    title: 'A practical first-year plan for new developers',
+    category: 'Careers',
+    date: 'Editorial draft',
+    excerpt: 'How to turn learning into shipped work, and shipped work into opportunities.',
+    body: 'Pick one stack and build real projects with it. Publish your work, ask for feedback, and document what you learn. Employers and clients trust evidence, so a small portfolio of finished, useful projects beats a long list of unfinished tutorials.',
+  },
+  {
+    slug: 'fast-web-apps-for-every-connection',
+    title: 'Shipping web apps that load fast on any connection',
+    category: 'Software Development',
+    date: 'Editorial draft',
+    excerpt: 'Performance is part of the experience, especially for mobile users on slower networks.',
+    body: 'Measure first, then fix what matters: compress images, load only the code a page needs, and cache what rarely changes. A fast first screen builds trust, keeps visitors engaged, and helps search visibility.',
+  },
 ];
 
 /** Estimated reading time in minutes. */
