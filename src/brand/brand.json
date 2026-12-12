@@ -1,6 +1,7 @@
 {
   "name": "Godswill",
   "fullName": "Effiong Godswill",
+  "siteUrl": "https://godswilleffiong.online/",
   "initials": "EG",
   "tagline": "Build with purpose. Grow with intention.",
   "description": "Effiong Godswill is a software engineer, digital marketing strategist, and public speaker connecting technology, storytelling, and business growth.",
@@ -69,6 +70,10 @@
     "/about": {
       "title": "About",
       "description": "Meet Effiong Godswill and explore the values, experience, and approach behind the work."
+    },
+    "/profile": {
+      "title": "Profile",
+      "description": "Learn about Effiong Godswill's work in software engineering, digital marketing, and speaking."
     },
     "/software": {
       "title": "Software Portfolio",

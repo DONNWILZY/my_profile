@@ -24,6 +24,12 @@ export default function PageMetadata(){
       ? {title: `${article.title} | ${brand.fullName}`, description: article.excerpt}
       : pageMetadata(pathname);
     document.title = page.title;
+    const siteUrl = import.meta.env.VITE_SITE_URL?.trim() || brand.siteUrl;
+    const siteBase = siteUrl.endsWith('/') ? siteUrl : `${siteUrl}/`;
+    const canonicalUrl = new URL(pathname.replace(/^\/+/, ''), siteBase).href;
+    const canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]') ?? document.head.appendChild(document.createElement('link'));
+    canonical.rel = 'canonical';
+    canonical.href = canonicalUrl;
     const setMeta = (attribute: 'name'|'property', key: string, value: string)=>{
       let element = document.head.querySelector<HTMLMetaElement>(`meta[${attribute}="${key}"]`);
       if(!element){
@@ -34,9 +40,16 @@ export default function PageMetadata(){
       element.content = value;
     };
     setMeta('name', 'description', page.description);
+    const privatePage = pathname === '/dashboard' || pathname.startsWith('/dashboard/')
+      || pathname === '/login' || pathname === '/signup';
+    const draftArticle = pathname.startsWith('/blog/') && article?.date.toLowerCase().includes('draft');
+    setMeta('name', 'robots', privatePage || draftArticle || page.title.startsWith('Page not found')
+      ? 'noindex, nofollow'
+      : 'index, follow');
     setMeta('property', 'og:title', page.title);
     setMeta('property', 'og:description', page.description);
     setMeta('property', 'og:type', article ? 'article' : 'website');
+    setMeta('property', 'og:url', canonicalUrl);
     setMeta('name', 'twitter:title', page.title);
     setMeta('name', 'twitter:description', page.description);
   },[pathname]);

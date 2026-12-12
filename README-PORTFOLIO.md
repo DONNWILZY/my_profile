@@ -47,6 +47,17 @@ Shared navigation lives in `src/components/Header.tsx`, with styles in `src/comp
 
 The homepage hero is in `src/components/Hero.tsx` and `src/components/hero.css`. Its animated photo stack uses the two local photographs in `my profile/images`, with a repeated crop for the third card. Replace entries in `photographs` to add more photos. Animation can be paused and respects reduced-motion preferences. Sign up is linked from the login page only.
 
+## SEO and profile
+
+The public profile is available at `/profile`. Set the canonical website URL in
+`src/brand/brand.json`; `VITE_SITE_URL` can override it at build time (include
+the subdirectory when deploying under a project path). The Vite build generates
+`robots.txt`, `sitemap.xml`, and `llm.txt`; the sitemap and LLM index include
+project detail routes from `src/projectCatalog.ts`. Dashboard, account, draft
+article, and unknown routes are marked `noindex` and are excluded from the
+sitemap. The robots file keeps these routes crawlable so search engines can
+read their `noindex` metadata, while blocking the private API path.
+
 ## Shared branding
 
 Identity, messaging, colors, social links, and page metadata live in `src/brand/brand.json`. See [BRANDING.md](BRANDING.md) for the logo variants, generated assets, and usage. `npm run brand:generate` refreshes SVGs and the app manifest; `npm run brand:render` also exports the social PNG. Both development and builds regenerate the vector assets automatically.
