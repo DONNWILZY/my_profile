@@ -10,7 +10,7 @@ const groups = [
   {label:'Insights', links:[['/blog','Blog'],['/events','Events'],['/community','Community'],['/dashboard','My dashboard']]},
 ];
 const mobileSections = [
-  {label:'Explore', links:[['/','Home'],['/about','About me'],['/profile','Profile'],['/portfolio','Portfolio'],['/contact','Contact']]},
+  {label:'Explore', links:[['/','Home'],['/about','About me'],['/portfolio','Portfolio'],['/contact','Contact']]},
   ...groups,
 ];
 const mobileLabels: Record<string, string> = {
@@ -131,7 +131,7 @@ export default function Header({inverse=false}: {inverse?: boolean}) {
       <button ref={toggle} className="navigation-toggle" type="button" aria-expanded={open} aria-controls="mobile-navigation-modal" aria-haspopup="dialog" aria-label="Open navigation" onClick={openMenu}><Menu size={23}/></button>
       <div id="site-navigation" className="site-navigation">
         <nav className="site-nav-links" aria-label="Main navigation">
-          <NavLink to="/" end>Home</NavLink><NavLink to="/about">About</NavLink><NavLink to="/profile">Profile</NavLink><NavLink to="/portfolio">Portfolio</NavLink>
+          <NavLink to="/" end>Home</NavLink><NavLink to="/about">About</NavLink><NavLink to="/portfolio">Portfolio</NavLink>
           {groups.map(group => {
             const isExpanded = expanded === group.label;
             const active = group.links.some(([path]) => location.pathname === path || location.pathname.startsWith(path + '/'));
