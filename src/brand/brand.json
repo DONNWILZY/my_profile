@@ -139,6 +139,10 @@
       "title": "Digital Products",
       "description": "Explore digital platforms and practical resources from Effiong Godswill, including a downloadable product planning worksheet."
     },
+    "/shop": {
+      "title": "Shop",
+      "description": "Browse digital products, gadgets, and solar power products from Effiong Godswill."
+    },
     "/dashboard": {
       "title": "My Dashboard",
       "description": "Keep track of appointments, projects, learning, saved reading, resources, events, offers, and enquiries."

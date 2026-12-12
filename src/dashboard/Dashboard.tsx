@@ -4,7 +4,7 @@ import {BookOpen, CalendarDays, Check, Download, FileText, Gift, LayoutDashboard
 import BrandLogo from '../components/BrandLogo';
 import {brand, brandAsset} from '../brand';
 import {courses, courseEnquiryPath, coursePath, type Course} from '../courseCatalog';
-import {digitalProducts} from '../digitalProductsData';
+import {digitalProducts} from '../components/products/digitalProductsData';
 import {useDashboard} from './DashboardProvider';
 import {portfolioOffers} from './offers';
 import {events} from '../data';

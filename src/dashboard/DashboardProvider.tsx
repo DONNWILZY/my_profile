@@ -1,6 +1,6 @@
 import {createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode} from 'react';
 import {courses, coursePath} from '../courseCatalog';
-import {digitalProducts} from '../digitalProductsData';
+import {digitalProducts} from '../components/products/digitalProductsData';
 import {projectCaseStudies, projectDetailsPath} from '../projectCatalog';
 import {events} from '../data';
 import {posts} from '../blogData';

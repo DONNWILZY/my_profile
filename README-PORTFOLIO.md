@@ -78,15 +78,17 @@ Each discipline portfolio keeps three featured cards. `View all projects` opens 
 
 `src/projectCatalog.ts` holds the case-study catalog, featured selection, scope, approach, parent relationships, and route helpers. `src/data.ts` holds the six original project records and their stable slugs. Software currently has five projects; marketing includes GleegX Media and three explicitly labeled focus studies within that project. Add genuine projects to the source records and catalog rather than duplicating cards in the page components.
 
-Expanded pages include context, scope, approach, focus areas, external resources, related work from the same discipline, and a project-not-found state for invalid slugs. `src/components/ProjectPages.tsx` renders collections and details; `ProjectVisual.tsx` reuses the illustrative previews. Browser links use `/software/projects/...` or `/marketing/projects/...`.
+Expanded pages include context, scope, approach, focus areas, external resources, related work from the same discipline, and a project-not-found state for invalid slugs. `src/components/projects/ProjectPages.tsx` renders collections and details; `src/components/projects/ProjectVisual.tsx` reuses the illustrative previews. Browser links use `/software/projects/...` or `/marketing/projects/...`.
 
 ## Courses, cohorts, and digital products
 
 `/courses` replaces Training in the navigation; `/training` redirects to it. The catalog supports search and individual/cohort filters, with the filter state retained when returning from details. `/courses/:slug` shows an individual course; `/courses/cohorts/:slug` shows a batch training offering. `src/courseCatalog.ts` holds the proposed outlines, audiences, prerequisites, and related formats. These are upcoming offerings: dates, delivery arrangements, and fees must be confirmed before enrollment opens. No payment or enrollment is simulated.
 
-`/digital-products` lists platforms and downloadable resources. `/digital-products/:slug` expands the product's purpose, features, and access information. Edit `src/digitalProductsData.ts` to manage the collection. The planning worksheet is an actual editable Markdown download in `public/resources/`. Asset links use the Vite base path so downloads also work on GitHub Pages.
+`/digital-products` lists platforms and downloadable resources. `/digital-products/:slug` expands the product's purpose, features, and access information. Edit `src/components/products/digitalProductsData.ts` to manage that collection. The planning worksheet is an actual editable Markdown download in `public/resources/`. Asset links use the Vite base path so downloads also work on GitHub Pages.
 
-`src/components/Courses.tsx` uses `course-learning.css` and `CourseCover.tsx` for the reference-inspired learning catalog and course details. Digital Products uses `offerings.css`. Both follow the shared blue brand palette. Both have missing-item states and dynamic page metadata. Course and product enquiry links prefill `ContactPage.tsx` through `topic` and `item` query parameters. Visitors can edit and copy their enquiry locally, or open an email app when `VITE_CONTACT_EMAIL` is configured. Messages are not submitted to a server.
+The `/shop` storefront lists products from `src/components/products/productCatalog.ts`; `/shop/:slug` shows an individual product and `/cart` holds the local cart. Product names, prices, stock, and specifications in this catalog are sample data and need verification before sale. The `/checkout` page is an informational placeholder; no payment is processed.
+
+`src/components/course/Courses.tsx` uses `course-learning.css` and `CourseCover.tsx` for the reference-inspired learning catalog and course details. Digital Products uses `offerings.css`. Both follow the shared blue brand palette and have missing-item states and dynamic page metadata. Course and product enquiry links prefill `ContactPage.tsx` through `topic` and `item` query parameters. Visitors can edit and copy their enquiry locally, or open an email app when `VITE_CONTACT_EMAIL` is configured. Messages are not submitted to a server.
 
 ## Platform dashboard
 

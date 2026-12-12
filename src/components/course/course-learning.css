@@ -1,3 +1,5 @@
+/* //src\components\course-learning.css */
+
 .learning-page{background:var(--brand-white);color:var(--brand-ink);padding-bottom:92px;--learning-line:rgb(var(--brand-navy-rgb)/.12);--learning-soft:#edf3fc}
 .learning-wrap{width:calc(100% - 96px);max-width:1200px;margin-inline:auto;min-width:0}
 .learning-page h1,.learning-page h2,.learning-page h3{font-family:var(--brand-font-display),sans-serif;font-weight:600}

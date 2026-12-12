@@ -1,6 +1,6 @@
 import {Link} from 'react-router-dom';
-import {brand} from '../brand';
-import {socials} from '../data';
+import {brand} from '../../brand';
+import {socials} from '../../data';
 
 const focusAreas = ['Software engineering', 'Digital marketing & SEO', 'Speaking & workshops'];
 

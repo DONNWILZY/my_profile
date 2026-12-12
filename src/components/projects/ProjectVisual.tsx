@@ -1,6 +1,6 @@
-import {type Project} from '../data';
-import {type PreviewKind} from '../projectCatalog';
-import './discipline-portfolio.css';
+import {type Project} from '../../data';
+import {type PreviewKind} from '../../projectCatalog';
+import '../discipline-portfolio.css';
 
 export default function ProjectVisual({work}: {work: {project: Project; preview: PreviewKind}}){
   const software = work.project.category !== 'Growth';

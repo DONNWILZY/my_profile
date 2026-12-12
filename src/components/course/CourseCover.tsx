@@ -1,6 +1,8 @@
-import {brand} from '../brand';
-import type {Course} from '../courseCatalog';
-import instructorPortrait from '../../my profile/images/IMG-20190225-WA0024.jpg';
+//src\components\CourseCover.tsx
+
+import {brand} from '../../brand';
+import type {Course} from '../../courseCatalog';
+import instructorPortrait from '../../../my profile/images/IMG-20190225-WA0024.jpg';
 
 const photographs = {
   'Software Development': 'https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1000&q=85',

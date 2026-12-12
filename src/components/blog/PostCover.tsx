@@ -1,7 +1,7 @@
 //src\components\PostCover.tsx
 
 import type {ReactNode} from 'react';
-import type {BlogPost} from '../blogData';
+import type {BlogPost} from '../../blogData';
 
 const covers = [
   'linear-gradient(135deg, var(--brand-primary), var(--brand-navy))',

@@ -1,4 +1,4 @@
-import ProjectVisual from './ProjectVisual';
+import ProjectVisual from './projects/ProjectVisual';
 import {projectCollectionPath,projectDetailsPath} from '../projectCatalog';
 import {useEffect, useId, useState, type FormEvent} from 'react';
 import {Link} from 'react-router-dom';

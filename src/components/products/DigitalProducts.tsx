@@ -1,8 +1,10 @@
+//src\components\DigitalProducts.tsx
+
 import {Link, useLocation, useParams, useSearchParams} from 'react-router-dom';
-import {brandAsset} from '../brand';
-import {digitalProducts, type DigitalProduct} from '../digitalProductsData';
-import {useDashboard} from '../dashboard/DashboardProvider';
-import './offerings.css';
+import {brandAsset} from '../../brand';
+import {digitalProducts, type DigitalProduct} from './digitalProductsData';
+import {useDashboard} from '../../dashboard/DashboardProvider';
+import '../offerings.css';
 
 function ProductPreview({product}: {product: DigitalProduct}) {
   return <div className={`digital-preview digital-preview-${product.preview}`} aria-hidden="true">

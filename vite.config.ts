@@ -2,6 +2,7 @@ import {defineConfig,loadEnv} from 'vite';
 import react from '@vitejs/plugin-react';
 import brand from './src/brand/brand.json';
 import {projectCaseStudies} from './src/projectCatalog';
+import {products as shopProducts} from './src/components/products/productCatalog';
 
 const base = process.env.GITHUB_PAGES === 'true' ? '/my_profile/' : '/';
 const escapeHtml = (value: string)=>value.replace(/[&<>"']/g, character=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]!));
@@ -15,7 +16,7 @@ const home = brand.pages['/'];
 const publicPaths = [
   '/', '/about', '/profile', '/software', '/marketing', '/portfolio',
   '/software/projects', '/marketing/projects', '/speaking', '/blog',
-  '/events', '/book', '/contact', '/courses', '/digital-products', '/community',
+  '/events', '/book', '/contact', '/courses', '/digital-products', '/shop', '/community',
 ];
 const htmlValues: Record<string,string> = {
   NAME: brand.name,
@@ -32,10 +33,14 @@ export default defineConfig(({mode})=>{
  const siteUrl = loadEnv(mode, process.cwd(), 'VITE_').VITE_SITE_URL?.trim() || brand.siteUrl;
  const siteBase = siteUrl.endsWith('/') ? siteUrl : `${siteUrl}/`;
  const absoluteUrl = (pathname: string)=>new URL(pathname.replace(/^\/+/, ''), siteBase).href;
- const sitemapPaths = [...publicPaths, ...projectCaseStudies.map(project=>`/${project.discipline}/projects/${project.slug}`)];
+ const sitemapPaths = [
+   ...publicPaths,
+   ...projectCaseStudies.map(project=>`/${project.discipline}/projects/${project.slug}`),
+   ...shopProducts.map(product=>`/shop/${product.slug}`),
+ ];
  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapPaths.map(path=>`  <url><loc>${escapeHtml(absoluteUrl(path))}</loc></url>`).join('\n')}\n</urlset>\n`;
  const robots = `User-agent: *\nAllow: /\nDisallow: /api/\n\n# Dashboard, account, draft, and unknown pages are marked noindex by the app.\n# Keep them crawlable so search engines can see the noindex directive.\nSitemap: ${absoluteUrl('/sitemap.xml')}\n`;
- const llm = `# ${brand.fullName}\n\n> ${brand.description}\n\n## Main pages\n${publicPaths.map(path=>`- [${path === '/' ? 'Home' : path.slice(1).replaceAll('/', ' / ')}](${absoluteUrl(path)})`).join('\n')}\n\n## Projects\n${projectCaseStudies.map(project=>`- [${project.title}](${absoluteUrl(`/${project.discipline}/projects/${project.slug}`)}): ${project.summary}`).join('\n')}\n\n## Indexing\nDashboard and account pages are private utility pages and are excluded from the sitemap. Blog articles marked as drafts are not published content.\n`;
+ const llm = `# ${brand.fullName}\n\n> ${brand.description}\n\n## Main pages\n${publicPaths.map(path=>`- [${path === '/' ? 'Home' : path.slice(1).replaceAll('/', ' / ')}](${absoluteUrl(path)})`).join('\n')}\n\n## Projects\n${projectCaseStudies.map(project=>`- [${project.title}](${absoluteUrl(`/${project.discipline}/projects/${project.slug}`)}): ${project.summary}`).join('\n')}\n\n## Shop products\n${shopProducts.map(product=>`- [${product.title}](${absoluteUrl(`/shop/${product.slug}`)}): ${product.summary}`).join('\n')}\n\n## Indexing\nDashboard, cart, checkout, and account pages are private utility pages and are excluded from the sitemap. Blog articles marked as drafts are not published content.\n`;
  const socialImage = absoluteUrl(brand.assets.socialImage);
  const seoFiles = {
    name: 'seo-files',

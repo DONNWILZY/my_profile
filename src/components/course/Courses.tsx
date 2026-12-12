@@ -1,10 +1,13 @@
+//src\components\CourseCover.tsx
+
+//src\components\Courses.tsx
 import {Bookmark, Check} from 'lucide-react';
 import {Link, useLocation, useParams, useSearchParams} from 'react-router-dom';
-import {brand} from '../brand';
-import {courses, coursePath, courseEnquiryPath, type Course, type CourseFormat} from '../courseCatalog';
-import {useDashboard} from '../dashboard/DashboardProvider';
+import {brand} from '../../brand';
+import {courses, coursePath, courseEnquiryPath, type Course, type CourseFormat} from '../../courseCatalog';
+import {useDashboard} from '../../dashboard/DashboardProvider';
 import CourseCover from './CourseCover';
-import portrait from '../../my profile/images/IMG-20190225-WA0024.jpg';
+import portrait from '../../../my profile/images/IMG-20190225-WA0024.jpg';
 import './course-learning.css';
 
 const scrollToSection = (id: string) => document.getElementById(id)?.scrollIntoView({behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start'});

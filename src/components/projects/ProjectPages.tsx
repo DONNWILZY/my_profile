@@ -1,7 +1,7 @@
 import {Link, useLocation, useParams, useSearchParams} from 'react-router-dom';
-import {findCaseStudy, projectCollectionPath, projectDetailsPath, projectsForDiscipline, type Discipline, type ProjectCaseStudy} from '../projectCatalog';
+import {findCaseStudy, projectCollectionPath, projectDetailsPath, projectsForDiscipline, type Discipline, type ProjectCaseStudy} from '../../projectCatalog';
 import ProjectVisual from './ProjectVisual';
-import PlatformSaveButton from '../dashboard/PlatformSaveButton';
+import PlatformSaveButton from '../../dashboard/PlatformSaveButton';
 import './project-pages.css';
 
 const disciplineName = (discipline: Discipline)=>discipline === 'software' ? 'Software development' : 'Marketing';

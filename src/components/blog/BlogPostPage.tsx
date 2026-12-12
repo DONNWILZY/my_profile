@@ -2,8 +2,8 @@
 
 import {useEffect, useMemo, useState} from 'react';
 import {Link, useParams} from 'react-router-dom';
-import {getSections, posts, readTime, sectionId} from '../blogData';
-import PlatformSaveButton from '../dashboard/PlatformSaveButton';
+import {getSections, posts, readTime, sectionId} from '../../blogData';
+import PlatformSaveButton from '../../dashboard/PlatformSaveButton';
 import PostCover from './PostCover';
 
 const shareIcons = {

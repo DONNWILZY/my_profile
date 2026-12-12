@@ -1,10 +1,11 @@
-import {caseStudyForPath} from '../projectCatalog';
-import {courses, courseForPath} from '../courseCatalog';
-import {digitalProductForPath} from '../digitalProductsData';
+import {caseStudyForPath} from '../../projectCatalog';
+import {courses, courseForPath} from '../../courseCatalog';
+import {digitalProductForPath} from '../products/digitalProductsData';
+import {products as shopProducts} from '../products/productCatalog';
 import {useEffect} from 'react';
 import {useLocation} from 'react-router-dom';
-import {brand, pageMetadata} from '../brand';
-import {posts} from '../blogData';
+import {brand, pageMetadata} from '../../brand';
+import {posts} from '../../blogData';
 
 export default function PageMetadata(){
   const {pathname} = useLocation();
@@ -14,10 +15,14 @@ export default function PageMetadata(){
     const dashboardSlug = /^\/dashboard\/courses\/([^/]+)\/?$/.exec(pathname)?.[1];
     const studyPlan = courses.find(course => course.slug === dashboardSlug);
     const offering = courseForPath(pathname) ?? digitalProductForPath(pathname);
+    const shopMatch = /^\/shop\/([^/]+)\/?$/.exec(pathname);
+    const shopProduct = shopMatch ? shopProducts.find(product=>product.slug === shopMatch[1]) : undefined;
     const page = studyPlan
       ? {title: `${studyPlan.title} - My Study Plan | ${brand.fullName}`, description: `Review the outline and keep personal notes for ${studyPlan.title}.`}
       : offering
       ? {title: `${offering.title} | ${brand.fullName}`, description: offering.summary}
+      : shopProduct
+      ? {title: `${shopProduct.title} | Shop | ${brand.fullName}`, description: shopProduct.summary}
       : project
       ? {title: `${project.title} | ${brand.fullName}`, description: project.summary}
       : article
@@ -41,7 +46,7 @@ export default function PageMetadata(){
     };
     setMeta('name', 'description', page.description);
     const privatePage = pathname === '/dashboard' || pathname.startsWith('/dashboard/')
-      || pathname === '/login' || pathname === '/signup';
+      || pathname === '/login' || pathname === '/signup' || pathname === '/cart' || pathname === '/checkout';
     const draftArticle = pathname.startsWith('/blog/') && article?.date.toLowerCase().includes('draft');
     setMeta('name', 'robots', privatePage || draftArticle || page.title.startsWith('Page not found')
       ? 'noindex, nofollow'

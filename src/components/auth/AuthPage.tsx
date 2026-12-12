@@ -1,8 +1,8 @@
 import {useState} from 'react';
 import {Link} from 'react-router-dom';
 import { LockKeyhole} from 'lucide-react';
-import {brand} from '../brand';
-import BrandLogo from './BrandLogo';
+import {brand} from '../../brand';
+import BrandLogo from '../BrandLogo';
 
 export default function AuthPage({mode}:{mode:'login'|'signup'}){
   const signup=mode==='signup';

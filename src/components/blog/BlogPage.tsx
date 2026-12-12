@@ -2,7 +2,7 @@
 
 import {useMemo, useRef, useState, type FormEvent, type ReactNode} from 'react';
 import {Link} from 'react-router-dom';
-import {posts, readTime, sectionId, type BlogPost} from '../blogData';
+import {posts, readTime, sectionId, type BlogPost} from '../../blogData';
 import PostCover from './PostCover';
 
 type Subscribe = (email: string) => Promise<void> | void;
