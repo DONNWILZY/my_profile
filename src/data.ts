@@ -1,3 +1,5 @@
+//src\data.ts
+
 import {brand} from './brand';
 export type Project={slug:string;title:string;category:'Software Development'|'Growth'|'Product';summary:string;tags:string[];link:string;accent:string;mark:string};
 export const projects:Project[]=[
@@ -13,10 +15,4 @@ export const services=[
 {slug:'marketing',title:'Digital Marketing & Growth',description:'Make your brand discoverable, memorable and commercially effective.',items:['Digital strategy & growth roadmaps','SEO and organic acquisition','Social media & content strategy','Lead generation & conversion funnels','Campaign analysis and optimisation']}
 ];
 export const socials=brand.socials;
-export type Entry={slug:string;title:string;category:string;date:string;excerpt:string;body:string};
-export const posts:Entry[]=[
-{slug:'software-meets-growth',title:'Where software development meets digital growth',category:'Strategy',date:'Editorial draft',excerpt:'Products become more valuable when software and marketing solve the same customer problem.',body:'A strong digital product is not only technically dependable. It also has to be discoverable, understandable, and valuable to the people it serves. My approach brings product software, analytics, user experience, and digital growth into the same conversation.'},
-{slug:'building-useful-platforms',title:'Building platforms people can actually use',category:'Software Development',date:'Editorial draft',excerpt:'Practical principles for turning complex requirements into coherent user experiences.',body:'Start with the people using the product and the decisions they need to make. Design for clarity, protect data, and make complex workflows feel simple. Iterate with real feedback instead of relying only on assumptions.'},
-{slug:'marketing-with-intention',title:'Marketing with intention, not just impressions',category:'Marketing',date:'Editorial draft',excerpt:'Why useful content, strong calls to action, and thoughtful follow-up matter.',body:'Audience growth is meaningful when it contributes to trust and outcomes. Educational content, clear calls to action, lead nurturing, and continuous measurement help teams connect attention to real business progress.'}
-];
 export const events=[{title:'Google I/O Extended 2023 — GDG Uyo',type:'Past appearance',location:'Uyo, Nigeria',description:'Community speaking engagement exploring technology and digital skills.',year:'2023'}];

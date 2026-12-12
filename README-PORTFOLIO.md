@@ -15,7 +15,7 @@ npm run build
 - Home, About, Software, Marketing, Portfolio Explorer, Speaking, Blog, Events, Booking and Contact.
 - Filterable, searchable project gallery with verified public project links.
 - Mobile navigation, subtle entrance animations, reduced-motion support, responsive layouts and accessible labels.
-- Blog article routes and events are presently **curated local TypeScript content**, not a CMS. Editorial draft labels are intentional.
+- Blog listing and article pages live in `src/components/BlogPage.tsx` and `src/components/BlogPostPage.tsx`; their content is in `src/blogData.ts`. Blog posts and events are presently **curated local TypeScript content**, not a CMS. Editorial draft labels are intentional.
 - Booking uses the shared Node scheduling API. `npm run dev` starts both the frontend and API. Taken or overlapping times are disabled, and the server rechecks every reservation.
 - Set `VITE_CONTACT_EMAIL` to activate email links.
 

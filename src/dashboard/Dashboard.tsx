@@ -7,7 +7,8 @@ import {courses, courseEnquiryPath, coursePath, type Course} from '../courseCata
 import {digitalProducts} from '../digitalProductsData';
 import {useDashboard} from './DashboardProvider';
 import {portfolioOffers} from './offers';
-import {events, posts} from '../data';
+import {events} from '../data';
+import {posts} from '../blogData';
 import {projectCaseStudies, projectDetailsPath} from '../projectCatalog';
 import {useAppointments} from '../scheduling/AppointmentProvider';
 import SchedulePage from '../scheduling/SchedulePage';

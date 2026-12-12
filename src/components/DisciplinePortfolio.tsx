@@ -5,7 +5,7 @@ import {Link} from 'react-router-dom';
 import {motion, useReducedMotion} from 'framer-motion';
 import {brand} from '../brand';
 import {useDashboard} from '../dashboard/DashboardProvider';
-import {posts} from '../data';
+import {posts} from '../blogData';
 import {disciplinePortfolios, type Discipline} from '../portfolioData';
 import portrait from '../../my profile/images/IMG-20190209-WA0004.jpg';
 import storyPortrait from '../../my profile/images/IMG-20190225-WA0024.jpg';

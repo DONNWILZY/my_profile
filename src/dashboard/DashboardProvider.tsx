@@ -2,7 +2,8 @@ import {createContext, useCallback, useContext, useEffect, useMemo, useRef, useS
 import {courses, coursePath} from '../courseCatalog';
 import {digitalProducts} from '../digitalProductsData';
 import {projectCaseStudies, projectDetailsPath} from '../projectCatalog';
-import {events, posts} from '../data';
+import {events} from '../data';
+import {posts} from '../blogData';
 import {portfolioOffers} from './offers';
 
 export type CourseTrack = {slug: string; savedAt: string; reviewedModules: number[]; notes: string};

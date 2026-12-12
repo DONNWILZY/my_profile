@@ -4,7 +4,7 @@ import {digitalProductForPath} from '../digitalProductsData';
 import {useEffect} from 'react';
 import {useLocation} from 'react-router-dom';
 import {brand, pageMetadata} from '../brand';
-import {posts} from '../data';
+import {posts} from '../blogData';
 
 export default function PageMetadata(){
   const {pathname} = useLocation();
