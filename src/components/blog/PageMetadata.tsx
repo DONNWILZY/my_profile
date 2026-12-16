@@ -10,6 +10,7 @@ import {posts} from '../../blogData';
 export default function PageMetadata(){
   const {pathname} = useLocation();
   useEffect(()=>{
+    const adminPage = pathname === '/admin' || pathname.startsWith('/admin/');
     const article = pathname.startsWith('/blog/') ? posts.find(post=>`/blog/${post.slug}` === pathname) : undefined;
     const project = caseStudyForPath(pathname);
     const dashboardSlug = /^\/dashboard\/courses\/([^/]+)\/?$/.exec(pathname)?.[1];
@@ -17,7 +18,9 @@ export default function PageMetadata(){
     const offering = courseForPath(pathname) ?? digitalProductForPath(pathname);
     const shopMatch = /^\/shop\/([^/]+)\/?$/.exec(pathname);
     const shopProduct = shopMatch ? shopProducts.find(product=>product.slug === shopMatch[1]) : undefined;
-    const page = studyPlan
+    const page = adminPage
+      ? {title: `Admin | ${brand.fullName}`, description: 'Private administration workspace.'}
+      : studyPlan
       ? {title: `${studyPlan.title} - My Study Plan | ${brand.fullName}`, description: `Review the outline and keep personal notes for ${studyPlan.title}.`}
       : offering
       ? {title: `${offering.title} | ${brand.fullName}`, description: offering.summary}
@@ -45,7 +48,7 @@ export default function PageMetadata(){
       element.content = value;
     };
     setMeta('name', 'description', page.description);
-    const privatePage = pathname === '/dashboard' || pathname.startsWith('/dashboard/')
+    const privatePage = adminPage || pathname === '/dashboard' || pathname.startsWith('/dashboard/')
       || pathname === '/login' || pathname === '/signup' || pathname === '/cart' || pathname === '/checkout';
     const draftArticle = pathname.startsWith('/blog/') && article?.date.toLowerCase().includes('draft');
     setMeta('name', 'robots', privatePage || draftArticle || page.title.startsWith('Page not found')

@@ -104,9 +104,20 @@ Course progress records personal review of upcoming course outlines, not enrollm
 or certification. Confirmed appointments are managed separately by the shared API.
 Resetting dashboard preferences and saved items does not cancel appointments.
 
-Every route, including dashboard pages, renders the same homepage footer from
-`Footer.tsx`. Software, marketing, their project collections, and detail pages
-use white surfaces with navy text and blue accents.
+## Admin workspace
+
+`/admin` opens the sample admin workspace, with overview, orders, products, customers,
+leads, bookings, content, and settings pages. It is available in development, or in a
+private preview build with `VITE_ADMIN_PREVIEW=true`. The preview gate is not
+authentication: connect a real sign-in flow and enforce permissions on the server
+before exposing admin functionality publicly. Admin changes are stored in this
+browser only. The existing React, Tailwind, and Lucide dependencies are reused; no
+additional package is required.
+
+Public routes and dashboard pages render the homepage footer from `Footer.tsx`.
+The admin workspace uses its own full-height shell. Software, marketing, their
+project collections, and detail pages use white surfaces with navy text and blue
+accents.
 
 ## Shared booking and schedule
 

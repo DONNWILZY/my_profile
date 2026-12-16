@@ -25,13 +25,14 @@ import BlogPostPage from './components/blog/BlogPostPage';
 import Hero from './components/Hero';
 import Header from './components/Header';
 import AuthPage from './components/auth/AuthPage';
-import {useEffect,useState} from 'react';
+import {lazy,Suspense,useEffect,useState} from 'react';
 import {Link,Navigate,Route,Routes,useLocation} from 'react-router-dom';
 import {motion,useReducedMotion} from 'framer-motion';
 import {Github,Linkedin,Twitter,Video,Search} from 'lucide-react';
 import {projects,events,socials,type Project} from './data';
 import {posts} from './blogData';
 const portrait=profilePortrait;
+const Admin=lazy(()=>import('./admin/Admin'));
 function ButtonLink({to,children,outline=false}:{to:string;children:React.ReactNode;outline?:boolean}){return <Link to={to} className={outline?'btn-light':'btn-primary'}>{children}</Link>}
 function Reveal({children,className=''}:{children:React.ReactNode;className?:string}){const reduced=useReducedMotion();return <motion.div initial={reduced?false:{opacity:0,y:22}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.08}} transition={{duration:.6,ease:'easeOut'}} className={className}>{children}</motion.div>}
 function Head({kicker,title,description}:{kicker:string;title:string;description?:string}){return <div className="mb-10 max-w-3xl"><p className="eyebrow mb-4">{kicker}</p><h1 className="display text-4xl sm:text-5xl lg:text-6xl">{title}</h1>{description&&<p className="prose-copy mt-6">{description}</p>}</div>}
@@ -62,4 +63,52 @@ function About(){const socialIcons=[Github,Linkedin,Twitter,Video];return <div c
 </div>}
 function Events(){return <div className="container-wide py-20"><Head kicker="Events & appearances" title="Where ideas meet people." description="Past speaking appearances and future event announcements. Only confirmed events are listed."/><div className="grid gap-5">{events.map(e=><Reveal key={e.title} className="flex flex-col gap-5 rounded-3xl bg-white p-8 shadow-sm md:flex-row md:items-center"><div className="grid h-24 w-24 shrink-0 place-items-center rounded-2xl bg-blue-100 font-display text-2xl font-extrabold text-royal">{e.year}</div><div className="flex-1"><p className="eyebrow">{e.type} · {e.location}</p><h2 className="mt-2 font-display text-2xl font-bold">{e.title}</h2><p className="mt-2 text-sm leading-7 text-slate-600">{e.description}</p><div className="mt-4"><PlatformSaveButton kind="event" id={e.title}/></div></div></Reveal>)}</div><Reveal className="mt-10 rounded-3xl bg-blue-50 p-9"><h2 className="font-display text-2xl font-bold">Hosting an event?</h2><p className="mt-3 text-slate-600">Let’s talk about workshops, keynotes and panel conversations.</p><div className="mt-6"><ButtonLink to="/book">Request a speaker</ButtonLink></div></Reveal></div>}
 function NotFound(){return <div className="container-wide py-32 text-center"><h1 className="display text-6xl">Page not found.</h1><p className="my-7 text-slate-600">That route doesn’t exist.</p><ButtonLink to="/">Back home</ButtonLink></div>}
-export default function App(){const loc=useLocation();const isDashboard=loc.pathname==='/dashboard'||loc.pathname.startsWith('/dashboard/');const isDisciplinePortfolio=loc.pathname==='/software'||loc.pathname.startsWith('/software/')||loc.pathname==='/marketing'||loc.pathname.startsWith('/marketing/');useEffect(()=>{window.scrollTo({top:0,behavior:'instant'});},[loc.pathname]);return <div className={isDashboard?'min-h-screen dashboard-shell':isDisciplinePortfolio?'min-h-screen portfolio-shell':loc.pathname==='/'?'min-h-screen reference-shell':loc.pathname==='/about'?'min-h-screen reference-shell about-shell':'min-h-screen'}>{!isDashboard&&<Header/>}<PageMetadata/><main id="main-content" tabIndex={-1}><Routes><Route path="/dashboard/*" element={<Dashboard/>}/><Route path="/" element={<Home/>}/><Route path="/about" element={<About/>}/><Route path="/profile" element={<ProfilePage/>}/><Route path="/software" element={<DisciplinePortfolio key="software" discipline="software"/>}/><Route path="/marketing" element={<DisciplinePortfolio key="marketing" discipline="marketing"/>}/><Route path="/portfolio" element={<Portfolio/>}/><Route path="/speaking" element={<SpeakingPage/>}/><Route path="/blog" element={<BlogPage/>}/><Route path="/blog/:slug" element={<BlogPostPage/>}/><Route path="/events" element={<Events/>}/><Route path="/book" element={<SchedulePage/>}/><Route path="/contact" element={<ContactPage/>}/><Route path="/shop" element={<Shop/>}/><Route path="/shop/:slug" element={<ProductDetails/>}/><Route path="/cart" element={<CartPage/>}/><Route path="/checkout" element={<CheckoutPage/>}/><Route path="/login" element={<AuthPage key="login" mode="login"/>}/><Route path="/signup" element={<AuthPage key="signup" mode="signup"/>}/><Route path="/training" element={<Navigate to="/courses" replace/>}/><Route path="/courses" element={<Courses/>}/><Route path="/courses/:slug" element={<CourseDetails key="individual" format="individual"/>}/><Route path="/courses/cohorts/:slug" element={<CourseDetails key="cohort" format="cohort"/>}/><Route path="/digital-products" element={<DigitalProducts/>}/><Route path="/digital-products/:slug" element={<DigitalProductDetails/>}/><Route path="/community" element={<Community/>}/><Route path="/software/projects" element={<ProjectCollection key="software-projects" discipline="software"/>}/><Route path="/marketing/projects" element={<ProjectCollection key="marketing-projects" discipline="marketing"/>}/><Route path="/software/projects/:slug" element={<ProjectDetails discipline="software"/>}/><Route path="/marketing/projects/:slug" element={<ProjectDetails discipline="marketing"/>}/><Route path="*" element={<NotFound/>}/></Routes></main><Footer/></div>}
+export default function App(){
+  const loc=useLocation();
+  const isDashboard=loc.pathname==='/dashboard'||loc.pathname.startsWith('/dashboard/');
+  const isAdmin=loc.pathname==='/admin'||loc.pathname.startsWith('/admin/');
+  const isDisciplinePortfolio=loc.pathname==='/software'||loc.pathname.startsWith('/software/')||loc.pathname==='/marketing'||loc.pathname.startsWith('/marketing/');
+  useEffect(()=>{window.scrollTo({top:0,behavior:'instant'});},[loc.pathname]);
+  const shellClass=isAdmin?'min-h-screen admin-shell':isDashboard?'min-h-screen dashboard-shell':isDisciplinePortfolio?'min-h-screen portfolio-shell':loc.pathname==='/'?'min-h-screen reference-shell':loc.pathname==='/about'?'min-h-screen reference-shell about-shell':'min-h-screen';
+  return <div className={shellClass}>
+    {!isDashboard&&!isAdmin&&<Header/>}
+    <PageMetadata/>
+    <main id="main-content" tabIndex={-1}>
+      <Routes>
+        <Route path="/admin/*" element={<Suspense fallback={<div className="grid min-h-screen place-items-center" role="status">Loading admin workspace…</div>}><Admin/></Suspense>}/>
+        <Route path="/dashboard/*" element={<Dashboard/>}/>
+        <Route path="/" element={<Home/>}/>
+        <Route path="/about" element={<About/>}/>
+        <Route path="/profile" element={<ProfilePage/>}/>
+        <Route path="/software" element={<DisciplinePortfolio key="software" discipline="software"/>}/>
+        <Route path="/marketing" element={<DisciplinePortfolio key="marketing" discipline="marketing"/>}/>
+        <Route path="/portfolio" element={<Portfolio/>}/>
+        <Route path="/speaking" element={<SpeakingPage/>}/>
+        <Route path="/blog" element={<BlogPage/>}/>
+        <Route path="/blog/:slug" element={<BlogPostPage/>}/>
+        <Route path="/events" element={<Events/>}/>
+        <Route path="/book" element={<SchedulePage/>}/>
+        <Route path="/contact" element={<ContactPage/>}/>
+        <Route path="/shop" element={<Shop/>}/>
+        <Route path="/shop/:slug" element={<ProductDetails/>}/>
+        <Route path="/cart" element={<CartPage/>}/>
+        <Route path="/checkout" element={<CheckoutPage/>}/>
+        <Route path="/login" element={<AuthPage key="login" mode="login"/>}/>
+        <Route path="/signup" element={<AuthPage key="signup" mode="signup"/>}/>
+        <Route path="/training" element={<Navigate to="/courses" replace/>}/>
+        <Route path="/courses" element={<Courses/>}/>
+        <Route path="/courses/:slug" element={<CourseDetails key="individual" format="individual"/>}/>
+        <Route path="/courses/cohorts/:slug" element={<CourseDetails key="cohort" format="cohort"/>}/>
+        <Route path="/digital-products" element={<DigitalProducts/>}/>
+        <Route path="/digital-products/:slug" element={<DigitalProductDetails/>}/>
+        <Route path="/community" element={<Community/>}/>
+        <Route path="/software/projects" element={<ProjectCollection key="software-projects" discipline="software"/>}/>
+        <Route path="/marketing/projects" element={<ProjectCollection key="marketing-projects" discipline="marketing"/>}/>
+        <Route path="/software/projects/:slug" element={<ProjectDetails discipline="software"/>}/>
+        <Route path="/marketing/projects/:slug" element={<ProjectDetails discipline="marketing"/>}/>
+        <Route path="*" element={<NotFound/>}/>
+      </Routes>
+    </main>
+    {!isDashboard&&!isAdmin&&<Footer/>}
+  </div>;
+}
