@@ -1,3 +1,5 @@
+//C:\Users\user\Desktop\my_profile\src\dashboard\offers.ts
+
 export type PortfolioOffer = {
   id: string;
   title: string;

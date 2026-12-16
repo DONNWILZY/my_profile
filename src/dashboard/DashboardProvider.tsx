@@ -1,3 +1,5 @@
+//src\dashboard\DashboardProvider.tsx
+
 import {createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode} from 'react';
 import {courses, coursePath} from '../courseCatalog';
 import {digitalProducts} from '../components/products/digitalProductsData';

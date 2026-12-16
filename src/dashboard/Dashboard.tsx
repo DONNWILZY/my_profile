@@ -1,3 +1,5 @@
+//src\dashboard\Dashboard.tsx
+
 import {useEffect, useRef, useState} from 'react';
 import {Link, NavLink, Route, Routes, useLocation, useNavigate, useParams} from 'react-router-dom';
 import {BookOpen, CalendarDays, Check, Download, FileText, Gift, LayoutDashboard, Bookmark, Activity, MessageSquare, Code2, Megaphone, Users, Newspaper, Menu, Plus, Settings, X} from 'lucide-react';
