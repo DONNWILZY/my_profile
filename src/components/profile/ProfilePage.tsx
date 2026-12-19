@@ -2,7 +2,7 @@
 
 import {useEffect, useMemo, useState, type FormEvent, type ReactNode} from 'react';
 import {Link} from 'react-router-dom';
-import {Award, Briefcase, Copy, ExternalLink, Globe, GraduationCap, Languages, MapPin, Pencil} from 'lucide-react';
+import {Award, Copy, ExternalLink, GraduationCap, Languages, MapPin, Pencil} from 'lucide-react';
 import {posts} from '../../blogData';
 import {events} from '../../data';
 import {courses, coursePath} from '../../courseCatalog';
@@ -10,6 +10,7 @@ import {projectCaseStudies, projectDetailsPath} from '../../projectCatalog';
 import {certifications, education, experience, languages, owner, recommendations, skills} from './profileData';
 import {ProfileProvider, useProfile} from './ProfileProvider';
 import {PreviewSwitcher} from './profileSession';
+import ContactModal from './ContactModal';
 import Timeline from './Timeline';
 import {Avatar, Card, Modal, ReadMore, SectionCard, cx} from './ui';
 
@@ -63,21 +64,6 @@ function IntroCard({onContact, onEdit}: {onContact: () => void; onEdit: () => vo
       </div>
     </div>
   </Card>;
-}
-
-function ContactModal({open, onClose}: {open: boolean; onClose: () => void}) {
-  const [copied, setCopied] = useState(false);
-  const url = `${window.location.origin}/profile`;
-  const copy = async () => {
-    try { await navigator.clipboard.writeText(url); setCopied(true); window.setTimeout(() => setCopied(false), 2000); } catch { /* clipboard unavailable */ }
-  };
-  return <Modal open={open} onClose={onClose} title={owner.name}>
-    <ul className="grid gap-4 text-sm">
-      <li className="flex gap-3"><Globe size={18} className="mt-0.5 shrink-0 text-slate-400" aria-hidden="true"/><span><span className="block text-xs text-slate-500">Website</span><a data-autofocus href={owner.website} target="_blank" rel="noopener noreferrer" className="font-semibold text-[var(--brand-primary)] hover:underline">{owner.website.replace(/^https?:\/\//, '')}</a></span></li>
-      <li className="flex gap-3"><Copy size={18} className="mt-0.5 shrink-0 text-slate-400" aria-hidden="true"/><span><span className="block text-xs text-slate-500">Profile</span><span className="break-all">{url}</span> <button type="button" onClick={copy} className="ml-2 text-xs font-semibold text-[var(--brand-primary)] hover:underline" role="status">{copied ? 'Copied' : 'Copy'}</button></span></li>
-      <li className="flex gap-3"><Briefcase size={18} className="mt-0.5 shrink-0 text-slate-400" aria-hidden="true"/><span><span className="block text-xs text-slate-500">Work together</span><Link to="/contact" className="font-semibold text-[var(--brand-primary)] hover:underline">Send a message</Link> · <Link to="/book" className="font-semibold text-[var(--brand-primary)] hover:underline">Book a call</Link></span></li>
-    </ul>
-  </Modal>;
 }
 
 function EditIntroModal({open, onClose}: {open: boolean; onClose: () => void}) {
