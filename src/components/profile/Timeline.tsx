@@ -215,7 +215,7 @@ function ArticleCard({post}: {post: Article}) {
   const at = post.publishedAt && Number.isFinite(Date.parse(post.publishedAt)) ? post.publishedAt : undefined;
   return <CardShell anchor={anchor} label="Article" at={at}>
     <Link to={`/blog/${post.slug}`} className="group mt-3 block overflow-hidden rounded-lg border border-slate-200 transition hover:border-[var(--brand-primary)]">
-      <div className="h-24" style={{background: 'linear-gradient(135deg, var(--brand-primary), var(--brand-navy))'}} aria-hidden="true"/>
+      <div className="h-24" style={{background: 'var(--brand-navy)'}} aria-hidden="true"/>
       <div className="p-4">
         <p className="text-[11px] font-bold uppercase tracking-wide text-[var(--brand-primary)]">{post.category}</p>
         <h3 className="mt-1 font-display text-base font-bold leading-snug text-slate-900 group-hover:underline">{post.title}</h3>

@@ -12,7 +12,7 @@ export const owner = {
   id: 'owner',
   name: brand.fullName,
   avatar: portrait as string,
-  /** URL of a cover photo, e.g. '/images/cover.jpg'. Without one, a brand gradient is shown. */
+  /** URL of a cover photo, e.g. '/images/cover.jpg'. Without one, a solid brand color is shown. */
   coverImage: undefined as string | undefined,
   headline: 'Software engineer · Digital marketing strategist · Public speaker',
   /** Shown under the headline when set, e.g. 'Lagos, Nigeria'. */

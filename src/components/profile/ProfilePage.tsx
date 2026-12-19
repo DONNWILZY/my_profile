@@ -32,7 +32,7 @@ function OwnerHint({section}: {section: string}) {
 function IntroCard({onContact, onEdit}: {onContact: () => void; onEdit: () => void}) {
   const {viewer, profile, state} = useProfile();
   return <Card className="overflow-hidden">
-    <div className="relative h-36 sm:h-52" style={owner.coverImage ? undefined : {background: 'linear-gradient(120deg, var(--brand-navy), var(--brand-primary) 62%, var(--brand-accent))'}}>
+    <div className="relative h-36 sm:h-52" style={owner.coverImage ? undefined : {background: 'var(--brand-navy)'}}>
       {owner.coverImage && <img src={owner.coverImage} alt="" fetchPriority="high" className="h-full w-full object-cover"/>}
     </div>
     <div className="relative px-5 pb-6 sm:px-8">
@@ -116,7 +116,7 @@ function Featured() {
       {items.map(item => <li key={item.key}>
         <a href={item.href} className="group block h-full overflow-hidden rounded-lg border border-slate-200 transition hover:border-[var(--brand-primary)]"
           onClick={event => { if (item.href.startsWith('/')) return; event.preventDefault(); document.getElementById(item.href.slice(1))?.scrollIntoView({behavior: 'smooth'}); }}>
-          <div className="h-16" style={{background: 'linear-gradient(135deg, var(--brand-primary), var(--brand-navy))'}} aria-hidden="true"/>
+          <div className="h-16" style={{background: 'var(--brand-navy)'}} aria-hidden="true"/>
           <div className="p-3.5">
             <p className="text-[10px] font-bold uppercase tracking-wide text-[var(--brand-primary)]">{item.label}</p>
             <h3 className="mt-1 line-clamp-2 text-[13px] font-semibold leading-snug text-slate-900 group-hover:underline">{item.title}</h3>
