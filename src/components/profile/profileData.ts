@@ -1,7 +1,7 @@
 //src\profile\profileData.ts
 
-import {brand} from '../brand';
-import portrait from '../../my profile/images/IMG-20190225-WA0024.jpg';
+import {brand} from '../../brand';
+import portrait from '../../../my profile/images/IMG-20190225-WA0024.jpg';
 
 /**
  * Everything on the /profile page except the Notes timeline lives here.

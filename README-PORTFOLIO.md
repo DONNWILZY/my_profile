@@ -49,8 +49,9 @@ The homepage hero is in `src/components/Hero.tsx` and `src/components/hero.css`.
 
 ## SEO and profile
 
-The public profile is available at `/profile`. Set the canonical website URL in
-`src/brand/brand.json`; `VITE_SITE_URL` can override it at build time (include
+The public profile is available at `/profile`. Its component, provider, timeline,
+session preview, data, and shared UI live in `src/components/profile/`. Set the
+canonical website URL in `src/brand/brand.json`; `VITE_SITE_URL` can override it at build time (include
 the subdirectory when deploying under a project path). The Vite build generates
 `robots.txt`, `sitemap.xml`, and `llm.txt`; the sitemap and LLM index include
 project detail routes from `src/projectCatalog.ts`. Dashboard, account, draft

@@ -3,8 +3,8 @@
 import {useId, useMemo, useState, type KeyboardEvent, type ReactNode} from 'react';
 import {Link} from 'react-router-dom';
 import {CalendarDays, Link2, MessageCircle, Pencil, Share2, SmilePlus, StickyNote, ThumbsUp, Trash2} from 'lucide-react';
-import {posts, type BlogPost} from '../blogData';
-import {events} from '../data';
+import {posts, type BlogPost} from '../../blogData';
+import {events} from '../../data';
 import {owner} from './profileData';
 import {LIMITS, reactionMeta, reactionTypes, useProfile, type Comment, type Note, type ReactionType} from './ProfileProvider';
 import {signInPath} from './profileSession';
