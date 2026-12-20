@@ -1,0 +1,93 @@
+/* //src\components\mobile-menu.css
+   Mechanics only: the swipe surface, backdrop fade and accordion motion.
+   All visual styling of the menu is Tailwind classes in Header.tsx. */
+
+.mobile-drawer {
+  --drawer-width: min(26rem, 88dvw, 100dvw - 24px);
+  /* Fallback for browsers without scroll-driven animations: backdrop simply stays visible. */
+  --drawer-backdrop: 1;
+
+  /* Reset the UA dialog box so it fills the viewport. */
+  inset: 0;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  overflow: visible;
+}
+
+/* Keep scrolling inside the menu from reaching the page underneath. */
+.mobile-drawer:modal { overscroll-behavior: contain; }
+
+.mobile-drawer::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: var(--brand-navy);
+  opacity: calc(var(--drawer-backdrop) * 0.62);
+  backdrop-filter: blur(calc(var(--drawer-backdrop) * 5px));
+}
+
+/* Column 1 is an empty spacer (the "closed" stop), column 2 is the sheet (the "open" stop). */
+.mobile-drawer-scroller {
+  position: relative;
+  display: grid;
+  grid-template-columns: 100% var(--drawer-width);
+  overflow-x: scroll;
+  overscroll-behavior: none;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+}
+.mobile-drawer-scroller::-webkit-scrollbar { display: none; }
+.mobile-drawer-scroller::before { content: ''; scroll-snap-align: start; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .mobile-drawer-scroller { scroll-behavior: smooth; }
+}
+
+.mobile-drawer-sheet {
+  scroll-snap-align: end;
+  /* svh, not dvh: the sheet must not jump when the mobile address bar resizes mid-swipe. */
+  height: 100svh;
+  overflow: hidden;
+}
+
+/* Tie the backdrop to the swipe position: closed = 0, open = 1. */
+@supports (animation-timeline: scroll()) {
+  .mobile-drawer {
+    timeline-scope: --drawer-fade;
+    animation: fade-drawer-backdrop linear both;
+    animation-timeline: --drawer-fade;
+  }
+  .mobile-drawer-scroller { scroll-timeline: --drawer-fade x; }
+
+  @property --drawer-backdrop {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 0;
+  }
+  @keyframes fade-drawer-backdrop {
+    0% { --drawer-backdrop: 0; }
+    100% { --drawer-backdrop: 1; }
+  }
+}
+
+/* Smooth open/close for the Services and Insights groups. */
+.mobile-drawer details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+.mobile-drawer details:not([open])::details-content { block-size: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .mobile-drawer details::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 0.3s;
+    transition-timing-function: ease-in-out;
+    transition-behavior: allow-discrete;
+  }
+}
