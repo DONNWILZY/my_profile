@@ -215,8 +215,8 @@ function ProfileView() {
 
       <aside className="grid content-start gap-4 lg:sticky lg:top-24 lg:self-start">
         <Card className="p-5">
-          <h2 className="text-sm font-semibold text-slate-900">Public profile</h2>
-          <p className="mt-2 break-all text-xs text-slate-500">{profileUrl}</p>
+          <h2 className="text-sm font-semibold text-slate-900">Github profile</h2>
+          <p className="mt-2 break-all text-xs text-slate-500">https://github.com/donnwily </p>
           <button type="button" onClick={copyUrl} className="mt-3 inline-flex items-center gap-2 text-xs font-semibold text-[var(--brand-primary)] hover:underline" role="status"><Copy size={14} aria-hidden="true"/>{copied ? 'Copied' : 'Copy link'}</button>
         </Card>
         <Card className="p-5">
