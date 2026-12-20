@@ -9,7 +9,6 @@ import {
 import {brand} from '../brand';
 import BrandLogo from './BrandLogo';
 import './navigation.css';
-import './mobile-menu.css';
 
 const cx = (...parts: (string | false | null | undefined)[]) => parts.filter(Boolean).join(' ');
 
@@ -39,6 +38,35 @@ const mobileLabels: Record<string, string> = {
   '/software':'Software development', '/marketing':'Marketing', '/speaking':'Speaking',
 };
 
+/* ---------- Tailwind classes for the drawer ---------- */
+
+// The native <dialog> fills the viewport. The page behind dims and blurs by --drawer-backdrop (0 to 1),
+// which the swipe position drives (see the scroll listener below). Scroll containment keeps the page still.
+const drawerCls = cx(
+  'm-0 h-auto max-h-none w-auto max-w-none inset-0 overflow-visible border-0 bg-transparent p-0',
+  '[--drawer-width:min(26rem,88dvw,100dvw_-_24px)] [--drawer-backdrop:0] [&:modal]:overscroll-contain',
+  'backdrop:overflow-hidden backdrop:overscroll-contain backdrop:bg-[color:var(--brand-navy)]',
+  'backdrop:opacity-[calc(var(--drawer-backdrop)*0.62)] backdrop:[backdrop-filter:blur(calc(var(--drawer-backdrop)*5px))]',
+);
+
+// A horizontal scroll-snap track: an empty spacer (the "closed" stop) then the sheet (the "open" stop).
+// Swiping the sheet away is just scrolling back to the spacer.
+const trackCls = cx(
+  'relative grid grid-cols-[100%_var(--drawer-width)] snap-x snap-mandatory overflow-x-scroll overscroll-none',
+  '[scrollbar-width:none] [&::-webkit-scrollbar]:hidden motion-safe:scroll-smooth',
+  "before:snap-start before:content-['']",
+);
+
+// Smooth open/close for the Services and Insights groups (animates the ::details-content box).
+const detailsCls = cx(
+  'group rounded-2xl border border-slate-200 bg-white',
+  '[&::details-content]:[interpolate-size:allow-keywords] [&::details-content]:overflow-clip [&::details-content]:[contain:layout]',
+  '[&:not([open])::details-content]:[block-size:0]',
+  'motion-safe:[&::details-content]:[transition-property:block-size,content-visibility,display]',
+  'motion-safe:[&::details-content]:[transition-duration:.3s] motion-safe:[&::details-content]:[transition-timing-function:ease-in-out]',
+  'motion-safe:[&::details-content]:[transition-behavior:allow-discrete]',
+);
+
 export default function Header({inverse=false}: {inverse?: boolean}) {
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState<string|null>(null);
@@ -67,6 +95,7 @@ export default function Header({inverse=false}: {inverse?: boolean}) {
     if (!modal || modal.open) return;
     navigated.current = false;
     setExpanded(null);
+    modal.style.setProperty('--drawer-backdrop', '0');
     modal.showModal();
     setOpen(true);
     closeButton.current?.focus({preventScroll: true});
@@ -75,6 +104,7 @@ export default function Header({inverse=false}: {inverse?: boolean}) {
 
   function afterClose() {
     setOpen(false);
+    dialog.current?.style.setProperty('--drawer-backdrop', '0');
     scroller.current?.scrollTo({left: 0, behavior: 'instant'});
     if (navigated.current) {
       navigated.current = false;
@@ -88,7 +118,7 @@ export default function Header({inverse=false}: {inverse?: boolean}) {
     closeMenu();
   }
 
-  // Watch the sheet: once it is fully off-screen, close the dialog.
+  // Close the dialog once the sheet has fully left the screen.
   useEffect(() => {
     const modal = dialog.current, panel = sheet.current;
     if (!modal || !panel) return;
@@ -99,6 +129,21 @@ export default function Header({inverse=false}: {inverse?: boolean}) {
     }, {root: modal, threshold: [threshold, 1]});
     observer.observe(panel);
     return () => observer.disconnect();
+  }, []);
+
+  // Fade the page dim in and out as the sheet moves (0 = closed, 1 = fully open).
+  useEffect(() => {
+    const modal = dialog.current, track = scroller.current;
+    if (!modal || !track) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const max = track.scrollWidth - track.clientWidth;
+      modal.style.setProperty('--drawer-backdrop', String(max > 0 ? Math.min(1, track.scrollLeft / max) : 0));
+    };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+    track.addEventListener('scroll', onScroll, {passive: true});
+    return () => { track.removeEventListener('scroll', onScroll); cancelAnimationFrame(frame); };
   }, []);
 
   useEffect(() => {
@@ -163,14 +208,14 @@ export default function Header({inverse=false}: {inverse?: boolean}) {
     <dialog
       ref={dialog}
       id="mobile-navigation"
-      className="mobile-drawer"
+      className={drawerCls}
       aria-labelledby="mobile-navigation-title"
       onCancel={event => { if (event.cancelable) { event.preventDefault(); closeMenu(); } }}
       onClose={afterClose}
       onClick={event => { if (!sheet.current?.contains(event.target as Node)) closeMenu(); }}
     >
-      <div ref={scroller} className="mobile-drawer-scroller">
-        <div ref={sheet} className="mobile-drawer-sheet grid grid-rows-[auto_minmax(0,1fr)_auto] rounded-l-[2rem] bg-white text-slate-900 shadow-[-24px_0_60px_-24px_rgb(0_0_0/0.4)]">
+      <div ref={scroller} className={trackCls}>
+        <div ref={sheet} className="grid h-[100svh] snap-end grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden rounded-l-[2rem] bg-white text-slate-900 shadow-[-24px_0_60px_-24px_rgb(0_0_0/0.4)]">
 
           <div className="flex items-center justify-between gap-3 px-6 pb-4 pt-[max(1.5rem,env(safe-area-inset-top))]">
             <div className="min-w-0">
@@ -197,7 +242,7 @@ export default function Header({inverse=false}: {inverse?: boolean}) {
             </ul>
 
             <div className="mt-4 grid gap-2 border-t border-slate-100 px-1 pt-4">
-              {groups.map(group => <details key={group.label} open={group.links.some(([path]) => isActivePath(path))} className="group rounded-2xl border border-slate-200 bg-white">
+              {groups.map(group => <details key={group.label} open={group.links.some(([path]) => isActivePath(path))} className={detailsCls}>
                 <summary className="flex cursor-pointer list-none items-center gap-2 rounded-2xl px-4 py-3.5 text-sm font-semibold text-slate-800 [&::-webkit-details-marker]:hidden">
                   <ChevronDown size={16} aria-hidden="true" className="-rotate-90 text-slate-400 transition-transform group-open:rotate-0 motion-reduce:transition-none"/>
                   {group.label}
