@@ -3,6 +3,7 @@
 import {useEffect, useMemo, useState, type FormEvent, type ReactNode} from 'react';
 import {Link} from 'react-router-dom';
 import {Award, Copy, ExternalLink, GraduationCap, Languages, MapPin, Pencil} from 'lucide-react';
+import {brand} from '../../brand';
 import {posts} from '../../blogData';
 import {events} from '../../data';
 import {courses, coursePath} from '../../courseCatalog';
@@ -137,9 +138,10 @@ function ProfileView() {
   }, [profile.headline]);
 
   const profileUrl = `${window.location.origin}/profile`;
+  const githubUrl = brand.socials.find(social => social.name === 'GitHub')?.url ?? 'https://github.com/DONNWILZY';
   const schema = {'@context': 'https://schema.org', '@type': 'Person', name: owner.name, jobTitle: profile.headline, url: profileUrl, sameAs: [owner.website]};
   const copyUrl = async () => {
-    try { await navigator.clipboard.writeText(profileUrl); setCopied(true); window.setTimeout(() => setCopied(false), 2000); } catch { /* clipboard unavailable */ }
+    try { await navigator.clipboard.writeText(githubUrl); setCopied(true); window.setTimeout(() => setCopied(false), 2000); } catch { /* clipboard unavailable */ }
   };
 
   return <div className="bg-[var(--brand-surface)]">
@@ -215,8 +217,8 @@ function ProfileView() {
 
       <aside className="grid content-start gap-4 lg:sticky lg:top-24 lg:self-start">
         <Card className="p-5">
-          <h2 className="text-sm font-semibold text-slate-900">Github profile</h2>
-          <p className="mt-2 break-all text-xs text-slate-500">https://github.com/donnwily </p>
+          <h2 className="text-sm font-semibold text-slate-900">GitHub profile</h2>
+          <a href={githubUrl} target="_blank" rel="noopener noreferrer" className="mt-2 block break-all text-xs text-slate-500 hover:text-[var(--brand-primary)] hover:underline">{githubUrl}<span className="sr-only"> (opens in a new tab)</span></a>
           <button type="button" onClick={copyUrl} className="mt-3 inline-flex items-center gap-2 text-xs font-semibold text-[var(--brand-primary)] hover:underline" role="status"><Copy size={14} aria-hidden="true"/>{copied ? 'Copied' : 'Copy link'}</button>
         </Card>
         <Card className="p-5">
