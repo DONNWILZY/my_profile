@@ -5,6 +5,7 @@ import App from './App';
 import {DashboardProvider} from './dashboard/DashboardProvider';
 import {AppointmentProvider} from './scheduling/AppointmentProvider';
 import {CartProvider} from './components/products/cart';
+import {AuthProvider} from './auth/AuthProvider';
 import './styles.css';
 
 // Keep previously shared hash links working while new links use normal paths.
@@ -23,7 +24,7 @@ if (window.location.hash.startsWith('#/')) {
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <BrowserRouter basename={import.meta.env.BASE_URL}>
-      <CartProvider><DashboardProvider><AppointmentProvider><App/></AppointmentProvider></DashboardProvider></CartProvider>
+      <AuthProvider><CartProvider><DashboardProvider><AppointmentProvider><App/></AppointmentProvider></DashboardProvider></CartProvider></AuthProvider>
     </BrowserRouter>
   </React.StrictMode>,
 );

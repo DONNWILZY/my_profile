@@ -25,6 +25,8 @@ import BlogPostPage from './components/blog/BlogPostPage';
 import Hero from './components/Hero';
 import Header from './components/Header';
 import AuthPage from './components/auth/AuthPage';
+import AuthFlowPage from './components/auth/AuthFlowPage';
+import LegalPage from './components/auth/LegalPage';
 import {lazy,Suspense,useEffect,useState} from 'react';
 import {Link,Navigate,Route,Routes,useLocation} from 'react-router-dom';
 import {motion,useReducedMotion} from 'framer-motion';
@@ -95,6 +97,16 @@ export default function App(){
         <Route path="/checkout" element={<CheckoutPage/>}/>
         <Route path="/login" element={<AuthPage key="login" mode="login"/>}/>
         <Route path="/signup" element={<AuthPage key="signup" mode="signup"/>}/>
+        <Route path="/forgot-password" element={<AuthFlowPage mode="forgot"/>}/>
+        <Route path="/forgot-password/sent" element={<AuthFlowPage mode="forgot-sent"/>}/>
+        <Route path="/reset-password" element={<AuthFlowPage mode="reset"/>}/>
+        <Route path="/reset-password/done" element={<AuthFlowPage mode="reset-done"/>}/>
+        <Route path="/verify-email" element={<AuthFlowPage mode="verify-email"/>}/>
+        <Route path="/verify-email/confirm" element={<AuthFlowPage mode="verify-confirm"/>}/>
+        <Route path="/login/2fa" element={<AuthFlowPage mode="two-factor"/>}/>
+        <Route path="/login/recovery" element={<AuthFlowPage mode="recovery"/>}/>
+        <Route path="/terms" element={<LegalPage kind="terms"/>}/>
+        <Route path="/privacy" element={<LegalPage kind="privacy"/>}/>
         <Route path="/training" element={<Navigate to="/courses" replace/>}/>
         <Route path="/courses" element={<Courses/>}/>
         <Route path="/courses/:slug" element={<CourseDetails key="individual" format="individual"/>}/>

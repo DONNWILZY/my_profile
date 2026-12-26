@@ -147,7 +147,7 @@ function ProfileView() {
   return <div className="bg-[var(--brand-surface)]">
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(schema)}}/>
     <div className="mx-auto grid max-w-6xl gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[minmax(0,1fr)_320px] lg:py-8">
-      <main className="grid min-w-0 content-start gap-4">
+      <main className="grid min-w-0 grid-cols-1 content-start gap-4">
         <IntroCard onContact={() => setContactOpen(true)} onEdit={() => setEditOpen(true)}/>
 
         <SectionCard title="About" action={isOwner ? <EditButton label="Edit about" onClick={() => setEditOpen(true)}/> : undefined}>

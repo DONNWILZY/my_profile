@@ -6,11 +6,23 @@ import {useEffect} from 'react';
 import {useLocation} from 'react-router-dom';
 import {brand, pageMetadata} from '../../brand';
 import {posts} from '../../blogData';
+import {authPageData} from '../auth/authPageData';
 
 export default function PageMetadata(){
   const {pathname} = useLocation();
   useEffect(()=>{
     const adminPage = pathname === '/admin' || pathname.startsWith('/admin/');
+    const authMode = pathname === '/login' ? 'login'
+      : pathname === '/signup' ? 'signup'
+      : pathname === '/forgot-password' ? 'forgot'
+      : pathname === '/forgot-password/sent' ? 'forgot-sent'
+      : pathname === '/reset-password' ? 'reset'
+      : pathname === '/reset-password/done' ? 'reset-done'
+      : pathname === '/verify-email' ? 'verify-email'
+      : pathname === '/verify-email/confirm' ? 'verify-confirm'
+      : pathname === '/login/2fa' ? 'two-factor'
+      : pathname === '/login/recovery' ? 'recovery'
+      : undefined;
     const article = pathname.startsWith('/blog/') ? posts.find(post=>`/blog/${post.slug}` === pathname) : undefined;
     const project = caseStudyForPath(pathname);
     const dashboardSlug = /^\/dashboard\/courses\/([^/]+)\/?$/.exec(pathname)?.[1];
@@ -18,7 +30,9 @@ export default function PageMetadata(){
     const offering = courseForPath(pathname) ?? digitalProductForPath(pathname);
     const shopMatch = /^\/shop\/([^/]+)\/?$/.exec(pathname);
     const shopProduct = shopMatch ? shopProducts.find(product=>product.slug === shopMatch[1]) : undefined;
-    const page = adminPage
+    const page = authMode
+      ? {title: `${authPageData[authMode].title} | ${brand.fullName}`, description: authPageData[authMode].description}
+      : adminPage
       ? {title: `Admin | ${brand.fullName}`, description: 'Private administration workspace.'}
       : studyPlan
       ? {title: `${studyPlan.title} - My Study Plan | ${brand.fullName}`, description: `Review the outline and keep personal notes for ${studyPlan.title}.`}
@@ -48,8 +62,8 @@ export default function PageMetadata(){
       element.content = value;
     };
     setMeta('name', 'description', page.description);
-    const privatePage = adminPage || pathname === '/dashboard' || pathname.startsWith('/dashboard/')
-      || pathname === '/login' || pathname === '/signup' || pathname === '/cart' || pathname === '/checkout';
+    const privatePage = adminPage || authMode || pathname === '/dashboard' || pathname.startsWith('/dashboard/')
+      || pathname === '/cart' || pathname === '/checkout';
     const draftArticle = pathname.startsWith('/blog/') && article?.date.toLowerCase().includes('draft');
     setMeta('name', 'robots', privatePage || draftArticle || page.title.startsWith('Page not found')
       ? 'noindex, nofollow'

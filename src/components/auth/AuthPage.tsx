@@ -1,9 +1,10 @@
 //src\components\auth\AuthPage.tsx
 
-import AuthForm from './AuthForm';
 import AuthLayout from './AuthLayout';
-import type {AuthMode} from './authTypes';
+import LoginForm from './LoginForm';
+import SignupForm from './SignupForm';
+import type {AuthMode} from '../../auth/authTypes';
 
 export default function AuthPage({mode}: {mode: AuthMode}) {
-  return <AuthLayout mode={mode}><AuthForm mode={mode}/></AuthLayout>;
+  return <AuthLayout mode={mode}>{mode === 'login' ? <LoginForm/> : <SignupForm/>}</AuthLayout>;
 }

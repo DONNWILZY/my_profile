@@ -166,7 +166,7 @@ function Engagement({targetId, anchor}: {targetId: string; anchor: string}) {
 
 function CardShell({anchor, label, at, actions, children}: {anchor: string; label: string; at?: string; actions?: ReactNode; children: ReactNode}) {
   const {profile} = useProfile();
-  return <article id={anchor} className="scroll-mt-24 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+  return <article id={anchor} className="min-w-0 scroll-mt-24 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
     <header className="flex items-start gap-3">
       <Avatar name={owner.name} src={owner.avatar}/>
       <div className="min-w-0 flex-1">
