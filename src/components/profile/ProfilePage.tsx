@@ -1,8 +1,8 @@
 //src\profile\ProfilePage.tsx
 
-import {useEffect, useMemo, useState, type FormEvent, type ReactNode} from 'react';
+import {useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode} from 'react';
 import {Link} from 'react-router-dom';
-import {Award, Copy, GraduationCap, Languages, MapPin, Pencil} from 'lucide-react';
+import {Award, ChevronLeft, ChevronRight, Copy, GraduationCap, Languages, MapPin, Pencil} from 'lucide-react';
 import {brand} from '../../brand';
 import {posts} from '../../blogData';
 import {events} from '../../data';
@@ -89,14 +89,26 @@ function EditIntroModal({open, onClose}: {open: boolean; onClose: () => void}) {
 /* ---------- sections ---------- */
 
 function Featured() {
+  const listRef = useRef<HTMLUListElement>(null);
   const items = useMemo(() => [
     posts[0] && {key: 'a', label: 'Article', title: posts[0].title, text: posts[0].excerpt, href: `/blog/${posts[0].slug}`},
     events[0] && {key: 'e', label: `Event · ${events[0].year}`, title: String(events[0].title), text: String(events[0].description ?? ''), href: '#notes'},
     projectCaseStudies[0] && {key: 'p', label: 'Project', title: projectCaseStudies[0].title, text: projectCaseStudies[0].summary, href: projectDetailsPath(projectCaseStudies[0].discipline, projectCaseStudies[0].slug)},
   ].filter(Boolean) as {key: string; label: string; title: string; text: string; href: string}[], []);
   if (!items.length) return null;
-  return <SectionCard title="Featured">
-    <ul className="flex min-w-0 snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain pb-2 [scrollbar-width:thin]">
+  const scrollFeatured = (direction: -1 | 1) => {
+    const list = listRef.current;
+    if (list) list.scrollBy({left: direction * Math.max(list.clientWidth * 0.85, 240), behavior: 'smooth'});
+  };
+  return <SectionCard title="Featured" action={<div className="flex items-center gap-1" aria-label="Scroll featured items">
+    <button type="button" onClick={() => scrollFeatured(-1)} aria-label="Scroll featured items left" className="grid h-8 w-8 place-items-center rounded-full border border-slate-200 text-slate-600 transition hover:border-[var(--brand-primary)] hover:text-[var(--brand-primary)]">
+      <ChevronLeft size={16} aria-hidden="true"/>
+    </button>
+    <button type="button" onClick={() => scrollFeatured(1)} aria-label="Scroll featured items right" className="grid h-8 w-8 place-items-center rounded-full border border-slate-200 text-slate-600 transition hover:border-[var(--brand-primary)] hover:text-[var(--brand-primary)]">
+      <ChevronRight size={16} aria-hidden="true"/>
+    </button>
+  </div>}>
+    <ul ref={listRef} className="flex min-w-0 snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain pb-2 touch-pan-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
       {items.map(item => <li key={item.key} className="w-[min(78vw,18rem)] shrink-0 snap-start sm:w-64 lg:w-72">
         <a href={item.href} className="group block h-full overflow-hidden rounded-lg border border-slate-200 transition hover:border-[var(--brand-primary)]"
           onClick={event => { if (item.href.startsWith('/')) return; event.preventDefault(); document.getElementById(item.href.slice(1))?.scrollIntoView({behavior: 'smooth'}); }}>
