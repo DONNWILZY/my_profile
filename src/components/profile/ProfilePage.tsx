@@ -8,9 +8,10 @@ import {posts} from '../../blogData';
 import {events} from '../../data';
 import {courses, coursePath} from '../../courseCatalog';
 import {projectCaseStudies, projectDetailsPath} from '../../projectCatalog';
-import {certifications, education, experience, languages, owner, recommendations, skills} from './profileData';
+import {certifications, education, experience, interests, languages, owner, recommendations, skills} from './profileData';
 import {ProfileProvider, useProfile} from './ProfileProvider';
 import {PreviewSwitcher} from './profileSession';
+import ContactModal from './ContactModal';
 import Timeline from './Timeline';
 import {Avatar, Card, Modal, ReadMore, SectionCard, cx} from './ui';
 
@@ -30,7 +31,7 @@ function OwnerHint({section}: {section: string}) {
 
 /* ---------- intro ---------- */
 
-function IntroCard({onEdit, onPosts, postsActive}: {onEdit: () => void; onPosts: () => void; postsActive: boolean}) {
+function IntroCard({onContact, onEdit, onPosts, postsActive}: {onContact: () => void; onEdit: () => void; onPosts: () => void; postsActive: boolean}) {
   const {viewer, profile, state} = useProfile();
   return <Card className="overflow-hidden">
     <div className="relative h-36 sm:h-52" style={owner.coverImage ? undefined : {background: 'var(--brand-navy)'}}>
@@ -46,6 +47,7 @@ function IntroCard({onEdit, onPosts, postsActive}: {onEdit: () => void; onPosts:
           <p className="mt-1 text-[15px] leading-6 text-slate-700">{profile.headline}</p>
           <p className="mt-2 flex flex-wrap items-center gap-x-2 text-xs text-slate-500">
             {profile.location && <><span className="inline-flex items-center gap-1"><MapPin size={13} aria-hidden="true"/>{profile.location}</span><span aria-hidden="true">·</span></>}
+            <button type="button" onClick={onContact} className="font-semibold text-[var(--brand-primary)] hover:underline">Contact info</button>
           </p>
           <p className="mt-2 text-xs text-slate-500">
             <a href="#notes" className="font-semibold text-slate-700 hover:text-[var(--brand-primary)] hover:underline">{state.notes.length} {state.notes.length === 1 ? 'note' : 'notes'}</a> · {posts.length} articles · {events.length} events
@@ -213,12 +215,15 @@ function ProfileDetails({isOwner}: {isOwner: boolean}) {
     </Entries>
 
     {languages.length > 0 && <SectionCard title="Languages"><ul className="grid gap-3 sm:grid-cols-2">{languages.map(item => <li key={item.name} className="flex items-center gap-3"><Languages size={18} className="text-slate-400" aria-hidden="true"/><span><span className="block text-sm font-semibold text-slate-900">{item.name}</span>{item.level && <span className="text-xs text-slate-500">{item.level}</span>}</span></li>)}</ul></SectionCard>}
+
+    {interests.length > 0 && <SectionCard title="Interests"><ul className="flex flex-wrap gap-2">{interests.map(interest => <li key={interest} className="rounded-full border border-slate-200 px-3.5 py-1.5 text-xs font-semibold text-slate-700">{interest}</li>)}</ul></SectionCard>}
   </div>;
 }
 
 function ProfileView() {
   const {viewer, profile} = useProfile();
   const isOwner = Boolean(viewer?.isOwner);
+  const [contactOpen, setContactOpen] = useState(false);
   const [editOpen, setEditOpen] = useState(false);
   const [postsOnly, setPostsOnly] = useState(false);
   const [detailsOpen, setDetailsOpen] = useState(false);
@@ -245,7 +250,7 @@ function ProfileView() {
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(schema)}}/>
     <div className={cx('mx-auto grid max-w-6xl grid-cols-1 gap-6 px-4 py-6 sm:px-6 lg:py-8', !postsOnly && 'lg:grid-cols-[minmax(0,1fr)_320px]')}>
       <main className="grid min-w-0 grid-cols-1 content-start gap-4">
-        <IntroCard onEdit={() => setEditOpen(true)} onPosts={() => setPostsOnly(value => !value)} postsActive={postsOnly}/>
+        <IntroCard onContact={() => setContactOpen(true)} onEdit={() => setEditOpen(true)} onPosts={() => setPostsOnly(value => !value)} postsActive={postsOnly}/>
 
         {!postsOnly && <>
           <SectionCard title="About" action={isOwner ? <EditButton label="Edit about" onClick={() => setEditOpen(true)}/> : undefined}>
@@ -336,6 +341,7 @@ function ProfileView() {
       </aside>}
     </div>
 
+    <ContactModal open={contactOpen} onClose={() => setContactOpen(false)}/>
     <EditIntroModal key={String(editOpen)} open={editOpen} onClose={() => setEditOpen(false)}/>
   </div>;
 }

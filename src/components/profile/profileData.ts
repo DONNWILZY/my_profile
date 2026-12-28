@@ -16,7 +16,7 @@ export const owner = {
   coverImage: undefined as string | undefined,
   headline: 'Software engineer · Digital marketing strategist · Public speaker',
   /** Shown under the headline when set, e.g. 'Lagos, Nigeria'. */
-  location: '',
+  location: 'Uyo, Akwa Ibom, Nigeria',
   company: 'GleegX',
   website: 'https://www.gleegx.com',
   about:
@@ -38,6 +38,14 @@ export const experience: Experience[] = [
     skills: ['Growth marketing', 'Digital marketing', 'Brand strategy'],
   },
   {
+    title: 'ICT Instructor',
+    company: 'Access World Technologies',
+    period: '2018',
+    location: 'Akwa Ibom, Nigeria',
+    description: 'Delivered ICT instruction through the Akwa Ibom State Secondary Education Board, helping learners build practical digital skills.',
+    skills: ['ICT instruction', 'Digital literacy', 'Training delivery'],
+  },
+  {
     title: 'Software Developer & Digital Technology Advocate',
     company: 'Independent',
     description: 'Building web platforms and mobile applications that solve real-time business problems, and driving the adoption of digital technologies across Africa.',
@@ -49,13 +57,64 @@ export const experience: Experience[] = [
     description: 'Producing educational and training content, including professional cybersecurity course materials.',
     skills: ['Cybersecurity training', 'Course design'],
   },
+  {
+    title: 'Secretary',
+    company: 'Austomson Nigeria Ltd',
+    period: '2010 – 2011',
+    location: 'Uyo, Nigeria',
+    description: 'Supported office administration and day-to-day operations for a company working under Champion Breweries.',
+    skills: ['Administration', 'Communication', 'Operations support'],
+  },
 ];
 
-// TODO: add your own entries. Empty lists are hidden from visitors.
-export const education: Education[] = [];
-export const certifications: Certification[] = [];
-export const languages: LanguageSkill[] = [];
+export const education: Education[] = [
+  {
+    school: 'Heritage Polytechnic',
+    degree: 'Higher National Diploma (HND)',
+    field: 'Computer Science',
+    period: '2016 – 2018',
+    description: 'Studied computer science at the Eket, Akwa Ibom State campus.',
+  },
+  {
+    school: 'Foundation College of Technology',
+    degree: 'National Diploma (ND)',
+    field: 'Networking & System Security',
+    period: '2013 – 2015',
+    description: 'Studied networking fundamentals, systems, and security practices.',
+  },
+  {
+    school: 'New World System Technology',
+    degree: 'ICT training',
+    field: 'Data Processing & Information Technology',
+    period: '2009',
+  },
+  {
+    school: 'Ibesikpo Secondary Commercial School',
+    degree: 'Senior Secondary Certificate (SSCE)',
+    period: '2003 – 2009',
+    description: 'Secondary education at Nung Udoe, Ibesikpo Asutan.',
+  },
+  {
+    school: 'Lutheran Primary School',
+    degree: 'First School Leaving Certificate (FSLC)',
+    period: '1997 – 2003',
+    description: 'Primary education at Nung Udoe, Ibesikpo Asutan.',
+  },
+];
+
+export const certifications: Certification[] = [
+  {
+    name: 'Data Processing & Information Technology',
+    issuer: 'New World System Technology',
+    year: '2009',
+  },
+];
+
+export const languages: LanguageSkill[] = [
+  {name: 'English', level: 'Professional working proficiency'},
+];
 export const recommendations: Recommendation[] = [];
+export const interests = ['Coding', 'Traveling', 'Reading'];
 
 export const skills = [
   'Web development', 'Web design', 'Mobile app development', 'Cybersecurity training',
