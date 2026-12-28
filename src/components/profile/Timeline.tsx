@@ -267,41 +267,45 @@ function NoteComposer() {
 
 /* ---------- timeline ---------- */
 
-export default function Timeline() {
+export default function Timeline({postsOnly = false}: {postsOnly?: boolean}) {
   const {state, viewer} = useProfile();
   const [filter, setFilter] = useState<Filter>('all');
   const [limit, setLimit] = useState(10);
 
-  const feed = useMemo<Item[]>(() => [
-    ...state.notes.map((note): Item => ({kind: 'note', key: `note-${note.id}`, targetId: `note:${note.id}`, at: Date.parse(note.createdAt), note})),
-    ...(posts as Article[]).map((post): Item => ({kind: 'article', key: `article-${post.slug}`, targetId: `article:${post.slug}`, at: articleTime(post), post})),
-    ...events.map((event): Item => ({kind: 'event', key: `event-${event.title}`, targetId: `event:${event.title}`, at: eventTime(event), event})),
-  ].sort((a, b) => b.at - a.at), [state.notes]);
+  const feed = useMemo<Item[]>(() => {
+    const articles = (posts as Article[]).map((post): Item => ({kind: 'article', key: `article-${post.slug}`, targetId: `article:${post.slug}`, at: articleTime(post), post}));
+    if (postsOnly) return articles.sort((a, b) => b.at - a.at);
+    return [
+      ...state.notes.map((note): Item => ({kind: 'note', key: `note-${note.id}`, targetId: `note:${note.id}`, at: Date.parse(note.createdAt), note})),
+      ...articles,
+      ...events.map((event): Item => ({kind: 'event', key: `event-${event.title}`, targetId: `event:${event.title}`, at: eventTime(event), event})),
+    ].sort((a, b) => b.at - a.at);
+  }, [postsOnly, state.notes]);
 
   const counts: Record<Filter, number> = {
     all: feed.length, note: state.notes.length, article: posts.length, event: events.length,
   };
-  const visible = feed.filter(item => filter === 'all' || item.kind === filter);
+  const visible = postsOnly ? feed : feed.filter(item => filter === 'all' || item.kind === filter);
 
   const tabs: {value: Filter; label: string}[] = [{value: 'all', label: 'All'}, {value: 'note', label: 'Notes'}, {value: 'article', label: 'Articles'}, {value: 'event', label: 'Events'}];
 
-  return <section id="notes" aria-labelledby="notes-heading" className="scroll-mt-24">
+  return <section id={postsOnly ? 'posts' : 'notes'} aria-labelledby="notes-heading" className="scroll-mt-24">
     <Card className="p-5 sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 id="notes-heading" className="font-display text-lg font-bold tracking-tight text-slate-900">Notes</h2>
+          <h2 id="notes-heading" className="font-display text-lg font-bold tracking-tight text-slate-900">{postsOnly ? 'Posts' : 'Notes'}</h2>
           <p className="mt-1 text-xs text-slate-500">
-            {viewer?.isOwner ? 'Only you can write notes. Signed-in members can react and comment.' : `Notes, articles and events from ${owner.name.split(' ')[0]}. Sign in to react and comment.`}
+            {postsOnly ? `Articles and updates from ${owner.name.split(' ')[0]}.` : viewer?.isOwner ? 'Only you can write notes. Signed-in members can react and comment.' : `Notes, articles and events from ${owner.name.split(' ')[0]}. Sign in to react and comment.`}
           </p>
         </div>
-        <div role="group" aria-label="Filter the timeline" className="flex flex-wrap gap-1.5">
+        {!postsOnly && <div role="group" aria-label="Filter the timeline" className="flex flex-wrap gap-1.5">
           {tabs.map(tab => <button key={tab.value} type="button" aria-pressed={filter === tab.value} onClick={() => {setFilter(tab.value); setLimit(10);}}
             className={cx('rounded-full border px-3.5 py-1.5 text-xs font-semibold transition', filter === tab.value ? 'border-[var(--brand-primary)] bg-[var(--brand-primary)] text-white' : 'border-slate-200 text-slate-600 hover:bg-slate-50')}>
             {tab.label} <span className={filter === tab.value ? 'text-white/70' : 'text-slate-400'}>{counts[tab.value]}</span>
           </button>)}
-        </div>
+        </div>}
       </div>
-      {viewer?.isOwner && <div className="mt-5 border-t border-slate-100 pt-5"><NoteComposer/></div>}
+      {!postsOnly && viewer?.isOwner && <div className="mt-5 border-t border-slate-100 pt-5"><NoteComposer/></div>}
     </Card>
 
     <div className="mt-4 grid gap-4">
