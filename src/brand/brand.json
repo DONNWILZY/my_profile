@@ -95,7 +95,7 @@
       "title": "Profile",
       "description": "Learn about Effiong Godswill's work in software engineering, digital marketing, and speaking."
     },
-    "/software": {
+    "/software-development": {
       "title": "Software Portfolio",
       "description": "Explore software software, backend systems, and digital product projects by Effiong Godswill."
     },
@@ -143,7 +143,7 @@
       "title": "Sign up",
       "description": "Create your Godswill account when registration launches."
     },
-    "/software/projects": {
+    "/software-development/projects": {
       "title": "Software Projects",
       "description": "Explore software software projects, including platform development, authentication, booking, and publishing."
     },

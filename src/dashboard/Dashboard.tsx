@@ -73,7 +73,7 @@ function StudyCard({course, compact = false}: {course: Course; compact?: boolean
 }
 
 const exploreLinks = [
-  {path: '/software', title: 'Software development', detail: 'Products & case studies', icon: Code2},
+  {path: '/software-development', title: 'Software development', detail: 'Products & case studies', icon: Code2},
   {path: '/marketing', title: 'Marketing', detail: 'Strategy & growth', icon: Megaphone},
   {path: '/courses', title: 'Courses', detail: 'Individual & cohort learning', icon: BookOpen},
   {path: '/digital-products', title: 'Digital products', detail: 'Platforms & downloads', icon: FileText},

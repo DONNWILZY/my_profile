@@ -220,12 +220,15 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
   },
 ];
 
-export const projectCollectionPath = (discipline: Discipline)=>`/${discipline}/projects`;
+export const disciplinePath = (discipline: Discipline)=>discipline === 'software' ? 'software-development' : discipline;
+export const disciplinePortfolioPath = (discipline: Discipline)=>`/${disciplinePath(discipline)}`;
+export const projectCollectionPath = (discipline: Discipline)=>`${disciplinePortfolioPath(discipline)}/projects`;
 export const projectDetailsPath = (discipline: Discipline, slug: string)=>`${projectCollectionPath(discipline)}/${slug}`;
 export const baseProjectDetailsPath = (item: Project)=>projectDetailsPath(item.category === 'Growth' ? 'marketing' : 'software', item.slug);
 export const projectsForDiscipline = (discipline: Discipline)=>projectCaseStudies.filter(item=>item.discipline === discipline);
 export const findCaseStudy = (discipline: Discipline, slug?: string)=>projectCaseStudies.find(item=>item.discipline === discipline && item.slug === slug);
 export const caseStudyForPath = (pathname: string)=>{
-  const match = /^\/(software|marketing)\/projects\/([^/]+)\/?$/.exec(pathname);
-  return match ? findCaseStudy(match[1] as Discipline, match[2]) : undefined;
+  const match = /^\/(software-development|software|marketing)\/projects\/([^/]+)\/?$/.exec(pathname);
+  const discipline = match?.[1] === 'marketing' ? 'marketing' : 'software';
+  return match ? findCaseStudy(discipline, match[2]) : undefined;
 };

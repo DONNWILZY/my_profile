@@ -43,7 +43,7 @@ export default function Hero(){
       <div className="workflow-shortcuts">
         <div><h2>From idea to impact.</h2><p>Find the right starting point.</p></div>
         <nav className="shortcut-links" aria-label="Explore my services">
-          <Link to="/software">Software development</Link>
+          <Link to="/software-development">Software development</Link>
           <Link to="/marketing">Marketing</Link>
           <Link to="/speaking">Speaking</Link>
         </nav>

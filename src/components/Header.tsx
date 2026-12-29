@@ -13,7 +13,7 @@ import './navigation.css';
 const cx = (...parts: (string | false | null | undefined)[]) => parts.filter(Boolean).join(' ');
 
 const groups = [
-  {label:'Services', links:[['/software','Software development'],['/marketing','Digital marketing'],['/speaking','Speaking & workshops'],['/courses','Courses'],['/digital-products','Digital products']]},
+  {label:'Services', links:[['/software-development','Software development'],['/marketing','Digital marketing'],['/speaking','Speaking & workshops'],['/courses','Courses'],['/digital-products','Digital products']]},
   {label:'Insights', links:[['/blog','Blog'],['/events','Events'],['/community','Community'],['/dashboard','My dashboard']]},
 ];
 
@@ -24,7 +24,7 @@ const primary: [path: string, label: string, icon: LucideIcon][] = [
 
 /** Icon and one-line hint for each grouped link in the mobile menu. */
 const linkMeta: Record<string, {icon: LucideIcon; hint: string}> = {
-  '/software': {icon: Code2, hint: 'Products & case studies'},
+  '/software-development': {icon: Code2, hint: 'Products & case studies'},
   '/marketing': {icon: Megaphone, hint: 'Strategy & growth'},
   '/speaking': {icon: Mic, hint: 'Talks, panels & training'},
   '/courses': {icon: BookOpen, hint: 'Individual & cohort learning'},
@@ -35,7 +35,7 @@ const linkMeta: Record<string, {icon: LucideIcon; hint: string}> = {
   '/dashboard': {icon: LayoutDashboard, hint: 'Saved items & study plans'},
 };
 const mobileLabels: Record<string, string> = {
-  '/software':'Software development', '/marketing':'Marketing', '/speaking':'Speaking',
+  '/software-development':'Software development', '/marketing':'Marketing', '/speaking':'Speaking',
 };
 
 /* ---------- Tailwind classes for the drawer ---------- */
