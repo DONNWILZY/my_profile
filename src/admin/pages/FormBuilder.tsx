@@ -265,7 +265,7 @@ function Builder({initial, isNew}: {initial: FormSchema; isNew: boolean}) {
             <Button size="sm" onClick={copyLink} disabled={!draft.slug}><span role="status">{copied ? 'Copied' : 'Copy link'}</span></Button>
             {draft.status !== 'draft' && !isNew && <a href={`/f/${draft.slug}`} target="_blank" rel="noopener noreferrer" className="text-xs font-semibold text-[var(--brand-primary)] hover:underline">Open form</a>}
           </div>
-          <p className="mt-3 text-[11px] leading-5 text-slate-400">Add <code className="rounded bg-slate-100 px-1">?source=whatsapp</code> to track where people came from, or <code className="rounded bg-slate-100 px-1">?item=…</code> to record what they were looking at.</p>
+          <p className="mt-3 text-[11px] leading-5 text-slate-400">Source is captured automatically from <code className="rounded bg-slate-100 px-1">utm_*</code> links and external referrers. Add <code className="rounded bg-slate-100 px-1">?source=whatsapp</code> to override it, or <code className="rounded bg-slate-100 px-1">?item=…</code> to record what they were looking at.</p>
           {draft.services.length > 0 && <div className="mt-4 border-t border-slate-100 pt-3">
             <p className="text-xs font-medium text-slate-600">Show on a service page</p>
             <pre className="mt-2 overflow-x-auto rounded-lg bg-slate-900 p-3 text-[11px] leading-5 text-slate-100"><code>{draft.services.map(key => `<ServiceForm service="${key}" />`).join('\n')}</code></pre>

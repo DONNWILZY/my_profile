@@ -1,10 +1,10 @@
 {
   "name": "Godswill",
-  "fullName": "Effiong Godswill",
+  "fullName": "Effiong Okon Godswill",
   "siteUrl": "https://godswilleffiong.online/",
   "initials": "EG",
   "tagline": "Build with purpose. Grow with intention.",
-  "description": "Effiong Godswill is a software engineer, digital marketing strategist, and public speaker connecting technology, storytelling, and business growth.",
+  "description": "Effiong Okon Godswill is a software engineer, digital marketing strategist, and public speaker connecting technology, storytelling, and business growth.",
   "shortDescription": "Software, growth, and ideas that move people forward.",
   "location": "Nigeria",
   "locationLine": "Based in Nigeria. Working globally.",
@@ -85,23 +85,23 @@
   "pages": {
     "/": {
       "title": "Software, Growth & Speaking",
-      "description": "Explore Effiong Godswill's work in software software, digital marketing, speaking, courses, and cohort training."
+      "description": "Explore Effiong Okon Godswill's work in software software, digital marketing, speaking, courses, and cohort training."
     },
     "/about": {
       "title": "About",
-      "description": "Meet Effiong Godswill and explore the values, experience, and approach behind the work."
+      "description": "Meet Effiong Okon Godswill and explore the values, experience, and approach behind the work."
     },
     "/profile": {
       "title": "Profile",
-      "description": "Learn about Effiong Godswill's work in software engineering, digital marketing, and speaking."
+      "description": "Learn about Effiong Okon Godswill's work in software engineering, digital marketing, and speaking."
     },
     "/software-development": {
       "title": "Software Portfolio",
-      "description": "Explore software software, backend systems, and digital product projects by Effiong Godswill."
+      "description": "Explore software software, backend systems, and digital product projects by Effiong Okon Godswill."
     },
     "/marketing": {
       "title": "Marketing Portfolio",
-      "description": "Explore digital marketing, content, SEO, and growth work by Effiong Godswill."
+      "description": "Explore digital marketing, content, SEO, and growth work by Effiong Okon Godswill."
     },
     "/portfolio": {
       "title": "Portfolio",

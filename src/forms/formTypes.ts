@@ -16,7 +16,7 @@ export const fieldTypes: {type: FieldType; label: string; hint: string}[] = [
   {type: 'checkboxes', label: 'Checkboxes', hint: 'Pick any number'},
   {type: 'rating', label: 'Rating', hint: '1 to 5'},
   {type: 'consent', label: 'Consent checkbox', hint: 'A statement to agree to'},
-  {type: 'hidden', label: 'Hidden value', hint: 'Captured automatically, like the service or item'},
+  {type: 'hidden', label: 'Hidden value', hint: 'Captured automatically, like the service, item, or source'},
 ];
 
 export const hasOptions = (type: FieldType) => type === 'select' || type === 'radio' || type === 'checkboxes';
@@ -106,4 +106,5 @@ export type Submission = {
   createdAt: string;
 };
 
+/** Context saved with a response. `source` is inferred automatically when omitted. */
 export type SubmitContext = {service?: string; item?: string; source?: string};

@@ -18,12 +18,13 @@ const email = f({id: 'email', type: 'email', label: 'Email address', required: t
 const phone = (required = false) => f({id: 'phone', type: 'phone', label: 'Phone number', required, help: 'Include your country code if you are outside Nigeria.'});
 const service = f({id: 'service', type: 'hidden', label: 'Service', hiddenFrom: 'service'});
 const item = f({id: 'item', type: 'hidden', label: 'Item or page', hiddenFrom: 'item'});
+const submissionSource = f({id: 'submission_source', type: 'hidden', label: 'Submission source', hiddenFrom: 'source'});
 const consent = (text: string) => f({id: 'consent', type: 'consent', label: text, required: true});
 
 const bodies: Record<TemplateKey, Pick<FormSchema, 'title' | 'description' | 'purpose' | 'fields' | 'submitLabel' | 'successTitle' | 'successMessage'>> = {
   blank: {
     title: 'Untitled form', description: '', purpose: 'We use your answers to respond to you.',
-    fields: [name, email], submitLabel: 'Submit', successTitle: 'Thank you', successMessage: 'We’ve received your response.',
+    fields: [name, email, submissionSource], submitLabel: 'Submit', successTitle: 'Thank you', successMessage: 'We’ve received your response.',
   },
   enquiry: {
     title: 'Project enquiry', description: 'Tell us a little about what you have in mind.',
@@ -33,7 +34,7 @@ const bodies: Record<TemplateKey, Pick<FormSchema, 'title' | 'description' | 'pu
       f({id: 'topic', type: 'select', label: 'What do you need help with?', required: true, options: ['A new project', 'Improving an existing product', 'Marketing support', 'Something else']}),
       f({id: 'budget', type: 'select', label: 'Approximate budget', options: ['Under ₦500,000', '₦500,000 – ₦2,000,000', '₦2,000,000 – ₦5,000,000', 'Above ₦5,000,000', 'Not sure yet']}),
       f({id: 'message', type: 'textarea', label: 'Tell us more', required: true, min: 20, placeholder: 'What are you trying to achieve?'}),
-      service, item, consent('I agree to be contacted about this enquiry.'),
+      service, item, submissionSource, consent('I agree to be contacted about this enquiry.'),
     ],
     submitLabel: 'Send enquiry', successTitle: 'Enquiry received', successMessage: 'Thank you. We’ll get back to you shortly.',
   },
@@ -48,7 +49,7 @@ const bodies: Record<TemplateKey, Pick<FormSchema, 'title' | 'description' | 'pu
       f({id: 'appliances', type: 'textarea', label: 'Main appliances you want to run', placeholder: 'For example: 2 air conditioners, fridge, TV, pumping machine'}),
       f({id: 'visit', type: 'radio', label: 'Would you like a free site visit?', required: true, options: ['Yes', 'No, a quote is enough for now']}),
       f({id: 'visitDate', type: 'date', label: 'Preferred visit date', showIf: {field: 'visit', op: 'equals', value: 'Yes'}}),
-      item, service, consent('I agree to be contacted about this quote.'),
+      item, service, submissionSource, consent('I agree to be contacted about this quote.'),
     ],
     submitLabel: 'Request quote', successTitle: 'Quote request received', successMessage: 'Thank you. We’ll contact you to confirm the details.',
   },
@@ -60,7 +61,7 @@ const bodies: Record<TemplateKey, Pick<FormSchema, 'title' | 'description' | 'pu
       f({id: 'source', type: 'select', label: 'How did you find us?', options: ['Google', 'Facebook or Instagram', 'WhatsApp', 'A friend', 'Other']}),
       f({id: 'comment', type: 'textarea', label: 'Anything you’d like to add?', placeholder: 'What went well? What could be better?'}),
       f({id: 'email', type: 'email', label: 'Email (optional)', help: 'Only if you’d like a reply.'}),
-      f({id: 'quote', type: 'consent', label: 'You may quote my feedback, without my name.'}),
+      f({id: 'quote', type: 'consent', label: 'You may quote my feedback, without my name.'}), submissionSource,
     ],
     submitLabel: 'Send feedback', successTitle: 'Thank you for your feedback', successMessage: 'We read every response.',
   },

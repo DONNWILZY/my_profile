@@ -10,6 +10,33 @@ export const publicFormLink = (slug: string) => `${window.location.origin}/f/${s
 
 export const answerText = (value: AnswerValue | undefined) => (Array.isArray(value) ? value.join('; ') : value ?? '');
 
+const cleanSourceValue = (value: string | null | undefined) => {
+  const cleaned = value?.trim().replace(/\s+/g, ' ');
+  return cleaned ? cleaned.slice(0, 120) : undefined;
+};
+
+/** Resolve an explicit, campaign, referrer, or direct form source. */
+export function resolveFormSource(params?: URLSearchParams, fallback = 'direct-link') {
+  const query = params ?? (typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : undefined);
+  const explicit = cleanSourceValue(query?.get('source'));
+  if (explicit) return explicit;
+
+  const utmSource = cleanSourceValue(query?.get('utm_source'));
+  const utmMedium = cleanSourceValue(query?.get('utm_medium'));
+  const utmCampaign = cleanSourceValue(query?.get('utm_campaign'));
+  if (utmSource) return [utmSource, utmMedium, utmCampaign].filter(Boolean).join(' / ');
+
+  if (typeof document !== 'undefined' && document.referrer) {
+    try {
+      const referrer = new URL(document.referrer);
+      const currentOrigin = typeof window !== 'undefined' ? window.location.origin : '';
+      if (!currentOrigin || referrer.origin !== currentOrigin) return referrer.hostname.replace(/^www\./, '');
+    } catch { /* ignore malformed referrers */ }
+  }
+
+  return cleanSourceValue(fallback) ?? 'direct-link';
+}
+
 const asList = (value: AnswerValue | undefined) => (Array.isArray(value) ? value : value ? [value] : []).map(v => v.trim()).filter(Boolean);
 
 /** A field is visible when it has no condition, or its condition is met by an earlier, visible field. */
@@ -85,11 +112,15 @@ export function cleanAnswers(fields: FormField[], answers: Answers): Answers {
 }
 
 /** Starting values: hidden fields from context, then anything passed in the link (?fieldId=value). */
-export function initialAnswers(fields: FormField[], context: SubmitContext, params?: URLSearchParams): Answers {
+export function initialAnswers(fields: FormField[], context: SubmitContext, params?: URLSearchParams, source = context.source ?? resolveFormSource(params)): Answers {
   const answers: Answers = {};
   for (const field of fields) {
     if (field.type === 'hidden') {
-      const fromContext = field.hiddenFrom && field.hiddenFrom !== 'custom' ? context[field.hiddenFrom] : undefined;
+      const fromContext = field.hiddenFrom === 'source'
+        ? source
+        : field.hiddenFrom && field.hiddenFrom !== 'custom'
+          ? context[field.hiddenFrom]
+          : undefined;
       answers[field.id] = fromContext ?? field.defaultValue ?? '';
       continue;
     }

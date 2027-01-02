@@ -3,7 +3,7 @@
 import {useMemo, useRef, useState, type FormEvent, type ReactNode} from 'react';
 import {AlertCircle, CheckCircle2, Loader2} from 'lucide-react';
 import {trackLead} from '../components/products/analytics';
-import {cleanAnswers, isVisible, initialAnswers, safeFormRedirect, validateAnswers} from './formLogic';
+import {cleanAnswers, isVisible, initialAnswers, resolveFormSource, safeFormRedirect, validateAnswers} from './formLogic';
 import {formsApi} from './formsApi';
 import type {Answers, AnswerValue, FormField, PublicForm, SubmitContext} from './formTypes';
 
@@ -95,7 +95,8 @@ type Props = {
 
 export default function DynamicForm({form, context = {}, params, preview = false}: Props) {
   const formRef = useRef<HTMLFormElement>(null);
-  const [answers, setAnswers] = useState<Answers>(() => initialAnswers(form.fields, context, params));
+  const source = context.source ?? resolveFormSource(params);
+  const [answers, setAnswers] = useState<Answers>(() => initialAnswers(form.fields, context, params, source));
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -128,7 +129,7 @@ export default function DynamicForm({form, context = {}, params, preview = false
     try {
       await formsApi.submit(form.slug, {
         answers: cleanAnswers(form.fields, answers), page: window.location.pathname + window.location.search,
-        service: context.service, item: context.item, source: context.source ?? params?.get('source') ?? undefined,
+        service: context.service, item: context.item, source,
       });
       trackLead({type: form.slug, itemName: context.item ?? form.title});
       setDone(true);
@@ -145,7 +146,7 @@ export default function DynamicForm({form, context = {}, params, preview = false
     <CheckCircle2 size={40} className="mx-auto text-emerald-600" aria-hidden="true"/>
     <h2 className="mt-4 font-display text-2xl font-bold text-slate-900">{form.successTitle}</h2>
     <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-600">{form.successMessage}</p>
-    <button type="button" onClick={() => {setAnswers(initialAnswers(form.fields, context, params)); setErrors({}); setDone(false);}}
+    <button type="button" onClick={() => {setAnswers(initialAnswers(form.fields, context, params, source)); setErrors({}); setDone(false);}}
       className="mt-5 text-sm font-semibold text-[var(--brand-primary)] hover:underline">Submit another response</button>
   </div>;
 

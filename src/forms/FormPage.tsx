@@ -4,7 +4,7 @@ import {useEffect, type ReactNode} from 'react';
 import {Link, useParams, useSearchParams} from 'react-router-dom';
 import {Lock} from 'lucide-react';
 import DynamicForm from './DynamicForm';
-import {formAvailability} from './formLogic';
+import {formAvailability, resolveFormSource} from './formLogic';
 import {formsApi, useFormsData} from './formsApi';
 import type {PublicForm} from './formTypes';
 
@@ -59,7 +59,7 @@ export default function FormPage() {
     </header>
     <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
       {availability.open
-        ? <DynamicForm form={form} params={params} context={{service: params.get('service') ?? form.services[0], item: params.get('item') ?? undefined, source: params.get('source') ?? 'direct-link'}}/>
+        ? <DynamicForm form={form} params={params} context={{service: params.get('service') ?? form.services[0], item: params.get('item') ?? undefined, source: resolveFormSource(params)}}/>
         : <Closed title="Not accepting responses" reason={availability.reason}/>}
     </div>
   </Shell>;
@@ -91,6 +91,6 @@ export function ServiceForm({service, slug, item, heading, fallback = null, clas
   return <section aria-labelledby={`form-${form.id}`} className={className ?? 'rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8'}>
     <h2 id={`form-${form.id}`} className="font-display text-2xl font-bold tracking-tight text-slate-900">{heading ?? form.title}</h2>
     {form.description && <p className="mb-6 mt-2 text-sm leading-6 text-slate-500">{form.description}</p>}
-    {availability.open ? <DynamicForm form={form} context={{service, item, source: `service:${service}`}}/> : <Closed title="Not accepting responses" reason={availability.reason}/>}
+    {availability.open ? <DynamicForm form={form} context={{service, item, source: resolveFormSource(undefined, `service:${service}`)}}/> : <Closed title="Not accepting responses" reason={availability.reason}/>}
   </section>;
 }
