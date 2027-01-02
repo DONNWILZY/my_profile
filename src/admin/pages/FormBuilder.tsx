@@ -57,8 +57,19 @@ function FieldEditor({field, index, fields, onChange}: {field: FormField; index:
 
     {(lengthBased || field.type === 'email' || field.type === 'phone' || field.type === 'number' || field.type === 'select') && <Field label="Placeholder" htmlFor={uid('placeholder')}><input id={uid('placeholder')} className={inputCls} value={field.placeholder ?? ''} onChange={e => onChange({placeholder: e.target.value || undefined})} maxLength={100}/></Field>}
 
-    {hasOptions(field.type) && <Field label="Options" htmlFor={uid('options')} hint="One option per line. At least two.">
-      <textarea id={uid('options')} rows={5} className={inputCls} value={(field.options ?? []).join('\n')} onChange={e => onChange({options: e.target.value.split('\n')})}/>
+    {hasOptions(field.type) && <Field label="Options" htmlFor={uid('option-0')} hint="Add each option in its own field. At least two.">
+      <div className="grid gap-2">
+        {(field.options?.length ? field.options : ['']).map((option, optionIndex, optionRows) => <div key={`${field.id}-option-${optionIndex}`} className="flex items-center gap-2">
+          <label htmlFor={uid(`option-${optionIndex}`)} className="sr-only">Option {optionIndex + 1}</label>
+          <input id={uid(`option-${optionIndex}`)} className={inputCls} value={option} onChange={e => onChange({options: optionRows.map((current, index) => index === optionIndex ? e.target.value : current)})} placeholder={`Option ${optionIndex + 1}`}/>
+          <button type="button" aria-label={`Remove option ${optionIndex + 1}`} disabled={optionRows.length <= 2} onClick={() => onChange({options: optionRows.filter((_, index) => index !== optionIndex)})} className="grid h-10 w-10 shrink-0 place-items-center rounded-lg text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 disabled:cursor-not-allowed disabled:opacity-30">
+            <Trash2 size={15} aria-hidden="true"/>
+          </button>
+        </div>)}
+        <button type="button" onClick={() => onChange({options: [...(field.options?.length ? field.options : ['']), '']})} className="inline-flex w-fit items-center gap-1.5 rounded-lg px-2 py-1.5 text-xs font-semibold text-[var(--brand-primary)] hover:bg-[var(--brand-tint)]">
+          <Plus size={14} aria-hidden="true"/>Add option
+        </button>
+      </div>
     </Field>}
 
     {(lengthBased || field.type === 'number') && <div className="grid grid-cols-2 gap-4">
