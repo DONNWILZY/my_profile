@@ -8,7 +8,7 @@ import {posts} from '../../blogData';
 import {events} from '../../data';
 import {courses, coursePath} from '../../courseCatalog';
 import {projectCaseStudies, projectDetailsPath} from '../../projectCatalog';
-import {certifications, education, experience, interests, languages, owner, recommendations, skills} from './profileData';
+import {certifications, education, experience, interests, languages, owner, profileLinks, recommendations, skills} from './profileData';
 import {ProfileProvider, useProfile} from './ProfileProvider';
 import {PreviewSwitcher} from './profileSession';
 import ContactModal from './ContactModal';
@@ -35,10 +35,10 @@ function IntroCard({onContact, onEdit, onPosts, postsActive}: {onContact: () => 
   const {viewer, profile, state} = useProfile();
   return <Card className="overflow-hidden">
     <div className="relative h-36 sm:h-52" style={owner.coverImage ? undefined : {background: 'var(--brand-navy)'}}>
-      {owner.coverImage && <img src={owner.coverImage} alt="" fetchPriority="high" className="h-full w-full object-cover"/>}
+      {owner.coverImage && <img src={owner.coverImage} alt="" fetchPriority="high" className="h-full w-full object-cover object-[80%_20%]"/>}
     </div>
     <div className="relative px-5 pb-6 sm:px-8">
-      <Avatar name={owner.name} src={owner.avatar} size="lg" className="-mt-14 border-4 border-white bg-white sm:-mt-[4.5rem]"/>
+      <Avatar name={owner.name} src={owner.avatar} size="lg" className="-mt-14 object-top border-4 border-white bg-white sm:-mt-[4.5rem]"/>
       {viewer?.isOwner && <div className="absolute right-4 top-3 sm:right-6"><EditButton label="Edit intro and about" onClick={onEdit}/></div>}
 
       <div className="mt-4 flex flex-wrap items-start justify-between gap-x-8 gap-y-4">
@@ -49,6 +49,13 @@ function IntroCard({onContact, onEdit, onPosts, postsActive}: {onContact: () => 
             {profile.location && <><span className="inline-flex items-center gap-1"><MapPin size={13} aria-hidden="true"/>{profile.location}</span><span aria-hidden="true">·</span></>}
             <button type="button" onClick={onContact} className="font-semibold text-[var(--brand-primary)] hover:underline">Contact info</button>
           </p>
+          <div className="mt-2 grid gap-1 text-xs">
+            {profileLinks.map(link => <div key={link.label} className="flex flex-wrap items-center gap-x-2">
+              <span className="text-slate-500">{link.label}</span>
+              <span aria-hidden="true" className="text-slate-300">·</span>
+              {link.internal ? <Link to={link.url} className="font-semibold text-[var(--brand-primary)] hover:underline">{link.url}</Link> : <a href={link.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-[var(--brand-primary)] hover:underline">{link.url.replace(/^https?:\/\//, '').replace(/\/$/, '')}<span className="sr-only"> (opens in a new tab)</span></a>}
+            </div>)}
+          </div>
           <p className="mt-2 text-xs text-slate-500">
             <a href="#notes" className="font-semibold text-slate-700 hover:text-[var(--brand-primary)] hover:underline">{state.notes.length} {state.notes.length === 1 ? 'note' : 'notes'}</a> · {posts.length} articles · {events.length} events
           </p>
@@ -59,7 +66,7 @@ function IntroCard({onContact, onEdit, onPosts, postsActive}: {onContact: () => 
       </div>
 
       <div className="mt-5 flex flex-wrap gap-2">
-        <button type="button" onClick={onContact} aria-label="Message Effiong Godswill" className={btnOutline}>Message</button>
+        <button type="button" onClick={onContact} aria-label="Message Godswill Okon Effiong" className={btnOutline}>Message</button>
         <button type="button" onClick={onPosts} aria-pressed={postsActive} aria-label={postsActive ? 'Return to profile information' : 'Show posts'} className={`${btnPrimary} ${postsActive ? 'bg-[var(--brand-navy)]' : ''}`}>Posts</button>
         <Link to="/book" className={btnOutline}>Book a call</Link>
       </div>

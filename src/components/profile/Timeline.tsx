@@ -166,7 +166,7 @@ function CardShell({anchor, label, at, actions, children}: {anchor: string; labe
   const {profile} = useProfile();
   return <article id={anchor} className="min-w-0 scroll-mt-24 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
     <header className="flex items-start gap-3">
-      <Avatar name={owner.name} src={owner.avatar}/>
+      <Avatar name={owner.name} src={owner.avatar} className="object-[50%_-30%]"/>
       <div className="min-w-0 flex-1">
         <p className="text-sm font-semibold text-slate-900">{owner.name}</p>
         <p className="truncate text-xs text-slate-500">{profile.headline}</p>

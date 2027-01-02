@@ -106,7 +106,7 @@ export default function BlogPostPage() {
         <aside className="space-y-5 lg:sticky lg:top-24 lg:self-start">
           <div className="rounded-2xl bg-royal p-5 text-white">
             <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-white/15 font-display text-lg font-extrabold">GE</div>
-            <p className="mt-4 font-display text-lg font-extrabold">Godswill Effiong</p>
+            <p className="mt-4 font-display text-lg font-extrabold">Godswill Okon Effiong</p>
             <p className="text-xs font-semibold text-white/80">Software developer and founder of GleegX</p>
             <p className="mt-3 text-xs leading-5 text-white/70">
               I build web and mobile platforms and help brands grow with them. I write about what works.

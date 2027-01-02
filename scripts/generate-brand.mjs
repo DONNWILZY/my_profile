@@ -14,8 +14,8 @@ const displayFont = fontData(fontSlug(brand.fonts.display), 800);
 const bodyFont = fontData(fontSlug(brand.fonts.body), 400);
 const fontDefinitions = `<style>@font-face{font-family:BrandDisplay;src:url(data:font/woff2;base64,${displayFont}) format('woff2');font-weight:800}@font-face{font-family:BrandBody;src:url(data:font/woff2;base64,${bodyFont}) format('woff2');font-weight:400}</style>`;
 
-// The E's three horizontal strokes sit beside a generous, open G.
-const monogram = `<rect width="64" height="64" rx="18" fill="${colors.primary}"/><g fill="none" stroke="${colors.white}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M25 20H14V44H25M14 32H24"/><path d="M51 24A12 12 0 1 0 51 40V33H42"/></g>`;
+// Keep the G and E close together so the initials read as one mark.
+const monogram = `<rect width="64" height="64" rx="18" fill="${colors.primary}"/><g fill="none" stroke="${colors.white}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M38 24A12 12 0 1 0 38 40V33H29"/><path d="M50 20H39V44H50M39 32H49"/></g>`;
 const svg = (width, height, title, body) => `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img"><title>${escapeXml(title)}</title>${body}</svg>\n`;
 const asset = (path, content) => {
   const output = resolve(root, 'public', path);

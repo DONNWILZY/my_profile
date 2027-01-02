@@ -1,10 +1,10 @@
 {
   "name": "Godswill",
-  "fullName": "Effiong Okon Godswill",
+  "fullName": "Godswill Okon Effiong",
   "siteUrl": "https://godswilleffiong.online/",
-  "initials": "EG",
+  "initials": "GE",
   "tagline": "Build with purpose. Grow with intention.",
-  "description": "Effiong Okon Godswill is a software engineer, digital marketing strategist, and public speaker connecting technology, storytelling, and business growth.",
+  "description": "Godswill Okon Effiong is a software engineer, digital marketing strategist, and public speaker connecting technology, storytelling, and business growth.",
   "shortDescription": "Software, growth, and ideas that move people forward.",
   "location": "Nigeria",
   "locationLine": "Based in Nigeria. Working globally.",
@@ -85,23 +85,23 @@
   "pages": {
     "/": {
       "title": "Software, Growth & Speaking",
-      "description": "Explore Effiong Okon Godswill's work in software software, digital marketing, speaking, courses, and cohort training."
+      "description": "Explore Godswill Okon Effiong's work in software software, digital marketing, speaking, courses, and cohort training."
     },
     "/about": {
       "title": "About",
-      "description": "Meet Effiong Okon Godswill and explore the values, experience, and approach behind the work."
+      "description": "Meet Godswill Okon Effiong and explore the values, experience, and approach behind the work."
     },
     "/profile": {
       "title": "Profile",
-      "description": "Learn about Effiong Okon Godswill's work in software engineering, digital marketing, and speaking."
+      "description": "Learn about Godswill Okon Effiong's work in software engineering, digital marketing, and speaking."
     },
     "/software-development": {
       "title": "Software Portfolio",
-      "description": "Explore software software, backend systems, and digital product projects by Effiong Okon Godswill."
+      "description": "Explore software software, backend systems, and digital product projects by Godswill Okon Effiong."
     },
     "/marketing": {
       "title": "Marketing Portfolio",
-      "description": "Explore digital marketing, content, SEO, and growth work by Effiong Okon Godswill."
+      "description": "Explore digital marketing, content, SEO, and growth work by Godswill Okon Effiong."
     },
     "/portfolio": {
       "title": "Portfolio",
@@ -129,11 +129,11 @@
     },
     "/book": {
       "title": "Book an Appointment",
-      "description": "Choose a conversation and reserve an available time with Effiong Godswill."
+      "description": "Choose a conversation and reserve an available time with Godswill Okon Effiong."
     },
     "/contact": {
       "title": "Contact",
-      "description": "Get in touch with Effiong Godswill about projects, courses, cohort training, digital products, and speaking invitations."
+      "description": "Get in touch with Godswill Okon Effiong about projects, courses, cohort training, digital products, and speaking invitations."
     },
     "/login": {
       "title": "Log in",
@@ -157,11 +157,11 @@
     },
     "/digital-products": {
       "title": "Digital Products",
-      "description": "Explore digital platforms and practical resources from Effiong Godswill, including a downloadable product planning worksheet."
+      "description": "Explore digital platforms and practical resources from Godswill Okon Effiong, including a downloadable product planning worksheet."
     },
     "/shop": {
       "title": "Shop",
-      "description": "Browse digital products, gadgets, and solar power products from Effiong Godswill."
+      "description": "Browse digital products, gadgets, and solar power products from Godswill Okon Effiong."
     },
     "/dashboard": {
       "title": "My Dashboard",

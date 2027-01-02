@@ -1,7 +1,8 @@
 //src\profile\profileData.ts
 
 import {brand} from '../../brand';
-import portrait from '../../../my profile/images/IMG-20190225-WA0024.jpg';
+import portrait from '../../../my profile/images/official_photi.jpg';
+import coverPhoto from '../../../my profile/images/office_elib.jpg';
 
 /**
  * Everything on the /profile page except the Notes timeline lives here.
@@ -13,8 +14,8 @@ export const owner = {
   name: brand.fullName,
   avatar: portrait as string,
   /** URL of a cover photo, e.g. '/images/cover.jpg'. Without one, a solid brand color is shown. */
-  coverImage: undefined as string | undefined,
-  headline: 'Software engineer · Digital marketing strategist · Public speaker',
+  coverImage: coverPhoto as string,
+  headline: 'Software engineer · Digital strategist · Public speaker',
   /** Shown under the headline when set, e.g. 'Lagos, Nigeria'. */
   location: 'Uyo, Akwa Ibom, Nigeria',
   company: 'GleegX',
@@ -22,6 +23,13 @@ export const owner = {
   about:
     'Software developer and digital technology advocate. I build web and mobile applications that help businesses solve real problems, and I produce practical educational and training content, including professional cybersecurity materials.\n\nI founded GleegX, a full growth marketing company that helps brands scale, and I work to drive the adoption of digital technologies across Africa.',
 };
+
+/** Quick links shown beside Contact info on the public profile. */
+export const profileLinks = [
+  {label: 'Selar', url: 'https://selar.com/godswilleffiong'},
+  // {label: 'Nestude', url: 'https://nestude.com/'},
+  // {label: 'Podcast', url: '/speaking', internal: true},
+];
 
 export type Experience = {title: string; company: string; companyUrl?: string; type?: string; period?: string; location?: string; description: string; skills?: string[]};
 export type Education = {school: string; degree: string; field?: string; period?: string; description?: string};
