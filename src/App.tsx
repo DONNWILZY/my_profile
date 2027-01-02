@@ -18,6 +18,8 @@ import PageMetadata from './components/blog/PageMetadata';
 import {brand} from './brand';
 import HomeIntroduction from './components/HomeIntroduction';
 import profilePortrait from '../my profile/images/IMG-20190225-WA0024.jpg';
+import aboutTopPhoto from '../my profile/images/workspace_photo.jpg';
+import aboutBottomPhoto from '../my profile/images/office_elib.jpg';
 import {Community} from './components/ExplorePages';
 import ProfilePage from './components/profile/ProfilePage';
 import {ProfileNotePage} from './components/profile/Timeline';
@@ -54,14 +56,14 @@ function Portfolio(){const [filter,setFilter]=useState('All');const [query,setQu
 function About(){const socialIcons: Record<string, typeof Github>={GitHub:Github,Facebook,LinkedIn:Linkedin,X:Twitter,WhatsApp:MessageCircle,Instagram,Medium:BookOpen,Pinterest:Pin,TikTok:Video};return <div className="about-page">
 <section className="about-heading"><span className="about-tag">About me</span><h1>Turning Ideas into<br/>Purposeful Impact</h1><p>Meet the person behind the code, the strategy, and the stories.<br/>Building useful things. Helping people move forward.</p></section>
 <section className="about-mosaic" aria-label="My work, values, and connections">
-<div className="about-grid-photo about-community"><img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=1000&q=85" alt="People sharing ideas around a table" fetchPriority="high"/></div>
+<div className="about-grid-photo about-community"><img src={aboutTopPhoto} alt="Portrait of Godswill Okon Effiong" fetchPriority="high"/></div>
 <div className="about-socials">{socials.map(social=>{const Icon=socialIcons[social.name]??Globe;return <a key={social.name} href={social.url} target="_blank" rel="noreferrer" aria-label={'Find me on '+social.name}><Icon size={22}/></a>})}</div>
 <article className="about-tile about-location"><strong>Nigeria</strong><div><h2>Based here. Building everywhere.</h2><p>Connecting with people and opportunities across borders.</p></div></article>
 <article className="about-tile about-disciplines"><strong>3</strong><div><h2>Connected Disciplines</h2><p>Software development, digital marketing, and public speaking. Different skills, one thoughtful approach.</p></div></article>
 <article className="about-tile about-dedication"><strong>100%</strong><div><h2>Dedication</h2><p>Care and intention in every line of code, every strategy, and every conversation.</p></div></article>
 <article className="about-tile about-mission"><strong>1</strong><div><h2>Mission</h2><p>Turn ambitious ideas into useful solutions that make a difference.</p></div></article>
 <article className="about-tile about-curiosity"><strong>Always</strong><div><h2>Curious</h2><p>Learning, exploring, and finding better ways to solve real problems.</p></div></article>
-<div className="about-grid-photo about-collaboration"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=85" alt="A collaborative conversation in a shared office" loading="lazy"/></div>
+<div className="about-grid-photo about-collaboration"><img src={aboutBottomPhoto} alt="Godswill working in an office" loading="lazy"/></div>
 </section>
 <section className="about-story"><div className="about-story-title"><span>MY VALUES</span><h2>Curiosity<br/>& Creativity</h2></div><div className="about-story-copy"><p>I'm {brand.fullName}, a software engineer, digital marketing strategist, and public speaker. I enjoy taking complex ideas and shaping them into products and strategies that people can actually use.</p><p>Curiosity connects everything I do. Whether Im designing a backend system, exploring a new audience, or preparing a talk, I start by asking questions, listening closely, and understanding the people behind the problem.</p><p>Creativity turns that understanding into action: practical technology, clear stories, and experiences that feel intuitive.</p></div></section>
 <section className="about-story"><div className="about-story-title"><span>MY MISSION</span><h2>Building Technology.<br/>Connecting People.</h2></div><div className="about-story-copy"><p>I work at the intersection of technology and growth. My software work spans backend architecture, APIs, web applications, and digital platforms. My marketing work brings together strategy, content, SEO, and customer acquisition.</p><p>Across these disciplines, my approach stays consistent: understand the problem, build a thoughtful solution, and learn from its impact. I also share what I learn through speaking and conversations about digital skills and opportunities in technology.</p><p>I want my work to help people and businesses take their next meaningful step.</p><Link className="about-contact" to="/contact">Lets build something together </Link></div></section>

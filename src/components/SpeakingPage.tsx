@@ -4,21 +4,22 @@ import {brand} from '../brand';
 import {events} from '../data';
 import PlatformSaveButton from '../dashboard/PlatformSaveButton';
 import portrait from '../../my profile/images/IMG-20190225-WA0024.jpg';
-import stagePhoto from '../assets/speaking/stage.jpg';
-import discussionPhoto from '../assets/speaking/discussion.jpg';
-import collaborationPhoto from '../assets/speaking/collaboration.jpg';
-import learningPhoto from '../assets/speaking/learning.jpg';
-import buildingPhoto from '../assets/speaking/building.jpg';
-import audiencePhoto from '../assets/speaking/audience.jpg';
+import mainPortrait from '../../my profile/images/offical_dp.JPG';
+import uyoPhoto from '../../my profile/images/Uyo_creator_club_speeach.jpg';
+import fhenixPhoto from '../../my profile/images/speaking_at_Fhenix.jpg';
+import hashtagPhoto from '../../my profile/images/hashtag_comm_event_speaker.jpg';
+import googleIoPhoto from '../../my profile/images/google_io_extended_2023_speaker.jpg';
+import galleryPhotoOne from '../../my profile/images/IMG_1438-1.jpeg';
+import galleryPhotoTwo from '../../my profile/images/1660757602533.jpg';
 import './speaking-page.css';
 
 const photos = {
-  stage: stagePhoto,
-  discussion: discussionPhoto,
-  collaboration: collaborationPhoto,
-  learning: learningPhoto,
-  building: buildingPhoto,
-  audience: audiencePhoto,
+  stage: uyoPhoto,
+  discussion: fhenixPhoto,
+  collaboration: hashtagPhoto,
+  learning: googleIoPhoto,
+  building: hashtagPhoto,
+  audience: hashtagPhoto,
 };
 
 const conversations = [
@@ -76,9 +77,9 @@ export default function SpeakingPage() {
 
       <div className="speaking-photo-collage" aria-label="Ideas, people, and collaboration">
         <div className="speaking-photo-column speaking-photo-outer"><img src={photos.stage} alt=""/></div>
-        <div className="speaking-photo-column speaking-photo-inner"><img src={photos.discussion} alt=""/><img src={photos.learning} alt=""/></div>
-        <figure className="speaking-photo-main"><img src={portrait} alt={`${brand.fullName}, software engineer, digital marketer, and speaker`}/><figcaption><span>Meet your speaker</span><strong>{brand.fullName}</strong></figcaption></figure>
-        <div className="speaking-photo-column speaking-photo-inner"><img src={photos.collaboration} alt=""/><img src={photos.building} alt=""/></div>
+        <div className="speaking-photo-column speaking-photo-inner"><img src={photos.discussion} alt=""/><img src={photos.learning} alt="" style={{objectPosition: 'center 35%'}}/></div>
+        <figure className="speaking-photo-main"><img src={mainPortrait} alt={`${brand.fullName}, software engineer, digital marketer, and speaker`}/><figcaption><span>Meet your speaker</span><strong>{brand.fullName}</strong></figcaption></figure>
+        <div className="speaking-photo-column speaking-photo-inner"><img src={galleryPhotoOne} alt=""/><img src={galleryPhotoTwo} alt=""/></div>
         <div className="speaking-photo-column speaking-photo-outer"><img src={photos.audience} alt=""/></div>
       </div>
 
