@@ -59,8 +59,9 @@ function IntroCard({onContact, onEdit, onPosts, postsActive}: {onContact: () => 
       </div>
 
       <div className="mt-5 flex flex-wrap gap-2">
-        <Link to="/book" className={btnOutline}>Book a call</Link>
+        <button type="button" onClick={onContact} aria-label="Message Effiong Godswill" className={btnOutline}>Message</button>
         <button type="button" onClick={onPosts} aria-pressed={postsActive} aria-label={postsActive ? 'Return to profile information' : 'Show posts'} className={`${btnPrimary} ${postsActive ? 'bg-[var(--brand-navy)]' : ''}`}>Posts</button>
+        <Link to="/book" className={btnOutline}>Book a call</Link>
       </div>
     </div>
   </Card>;
