@@ -7,7 +7,7 @@ import {brand} from '../brand';
 import {useDashboard} from '../dashboard/DashboardProvider';
 import {posts} from '../blogData';
 import {disciplinePortfolios, type Discipline} from '../portfolioData';
-import portrait from '../../my profile/images/IMG-20190209-WA0004.jpg';
+import portrait from '../../my profile/images/Profile_off_photo.png';
 import storyPortrait from '../../my profile/images/IMG-20190225-WA0024.jpg';
 import './discipline-portfolio.css';
 
