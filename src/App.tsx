@@ -33,6 +33,7 @@ import {motion,useReducedMotion} from 'framer-motion';
 import {BookOpen, Facebook, Github, Globe, Instagram, Linkedin, MessageCircle, Pin, Search, Twitter, Video} from 'lucide-react';
 import {projects,events,socials,type Project} from './data';
 import {posts} from './blogData';
+import FormPage from './forms/FormPage';
 const portrait=profilePortrait;
 const Admin=lazy(()=>import('./admin/Admin'));
 function ButtonLink({to,children,outline=false}:{to:string;children:React.ReactNode;outline?:boolean}){return <Link to={to} className={outline?'btn-light':'btn-primary'}>{children}</Link>}
@@ -101,6 +102,7 @@ export default function App(){
         <Route path="/checkout" element={<CheckoutPage/>}/>
         <Route path="/login" element={<AuthPage key="login" mode="login"/>}/>
         <Route path="/signup" element={<AuthPage key="signup" mode="signup"/>}/>
+        <Route path="/f/:slug" element={<FormPage/>}/>
         <Route path="/forgot-password" element={<AuthFlowPage mode="forgot"/>}/>
         <Route path="/forgot-password/sent" element={<AuthFlowPage mode="forgot-sent"/>}/>
         <Route path="/reset-password" element={<AuthFlowPage mode="reset"/>}/>

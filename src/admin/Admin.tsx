@@ -2,7 +2,7 @@
 
 import {useEffect, useMemo, useRef, useState, type ReactNode} from 'react';
 import {Link, NavLink, Route, Routes, useLocation} from 'react-router-dom';
-import {Boxes, CalendarDays, ExternalLink, FileText, LayoutDashboard, Menu, MessageSquare, Settings, ShoppingBag, Users, X} from 'lucide-react';
+import {Boxes, CalendarDays, ClipboardList, ExternalLink, FileText, LayoutDashboard, Menu, MessageSquare, Settings, ShoppingBag, Users, X} from 'lucide-react';
 import BrandLogo from '../components/BrandLogo';
 import {brand} from '../brand';
 import {AdminProvider, useAdmin} from './AdminProvider';
@@ -15,6 +15,7 @@ import LeadsPage from './pages/LeadsPage';
 import BookingsPage from './pages/BookingsPage';
 import ContentPage from './pages/ContentPage';
 import SettingsPage from './pages/SettingsPage';
+import FormsAdmin from './pages/FormsPage';
 
 const nav = [
   {to: '/admin', label: 'Overview', icon: LayoutDashboard, end: true},
@@ -23,6 +24,7 @@ const nav = [
   {to: '/admin/customers', label: 'Customers', icon: Users, end: false},
   {to: '/admin/leads', label: 'Leads', icon: MessageSquare, end: false},
   {to: '/admin/bookings', label: 'Bookings', icon: CalendarDays, end: false},
+  {to: '/admin/forms', label: 'Forms', icon: ClipboardList, end: false},
   {to: '/admin/content', label: 'Content', icon: FileText, end: false},
   {to: '/admin/settings', label: 'Settings', icon: Settings, end: false},
 ];
@@ -137,6 +139,7 @@ function Shell() {
           <Route path="customers" element={<CustomersPage/>}/>
           <Route path="leads" element={<LeadsPage/>}/>
           <Route path="bookings" element={<BookingsPage/>}/>
+          <Route path="forms/*" element={<FormsAdmin/>}/>
           <Route path="content" element={<ContentPage/>}/>
           <Route path="settings" element={<SettingsPage/>}/>
           <Route path="*" element={<div className="rounded-2xl border border-dashed border-slate-300 bg-white p-14 text-center"><h1 className="text-lg font-semibold">Page not found</h1><Link to="/admin" className="mt-3 inline-block font-semibold text-[var(--brand-primary)]">Back to overview</Link></div>}/>
