@@ -20,7 +20,7 @@ export const reactionMeta: Record<ReactionType, {label: string; emoji: string}> 
   support: {label: 'Support', emoji: '🙌'},
 };
 
-export type Note = {id: string; text: string; createdAt: string; editedAt?: string};
+export type Note = {id: string; slug: string; text: string; createdAt: string; editedAt?: string; pinned?: boolean};
 export type Comment = {id: string; targetId: string; parentId: string | null; authorId: string; authorName: string; text: string; createdAt: string};
 export type Reaction = {targetId: string; userId: string; type: ReactionType};
 export type Intro = {headline: string; location: string; about: string};
@@ -30,6 +30,7 @@ type State = {version: 1; notes: Note[]; comments: Comment[]; reactions: Reactio
 type Action =
   | {type: 'note/add'; note: Note}
   | {type: 'note/edit'; id: string; text: string; editedAt: string}
+  | {type: 'note/pin'; id: string}
   | {type: 'note/delete'; id: string}
   | {type: 'comment/add'; comment: Comment}
   | {type: 'comment/delete'; id: string}
@@ -39,12 +40,19 @@ type Action =
 const KEY = 'profile.timeline.v1';
 export const LIMITS = {note: 2000, comment: 1000};
 
+const slugPart = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 64);
+export const makeNoteSlug = (text: string, id: string) => `${slugPart(text.split(/\n/)[0]) || 'note'}-${slugPart(id).slice(0, 8) || 'entry'}`;
+export const noteTitle = (note: Pick<Note, 'text'>) => note.text.split(/\n/)[0].trim().slice(0, 90) || 'Note';
+export const notePath = (note: Pick<Note, 'slug'>) => `/profile/notes/${note.slug}`;
+
 function reducer(state: State, action: Action): State {
   switch (action.type) {
     case 'note/add':
       return {...state, notes: [action.note, ...state.notes]};
     case 'note/edit':
       return {...state, notes: state.notes.map(n => (n.id === action.id ? {...n, text: action.text, editedAt: action.editedAt} : n))};
+    case 'note/pin':
+      return {...state, notes: state.notes.map(n => (n.id === action.id ? {...n, pinned: !n.pinned} : n))};
     case 'note/delete': {
       const target = `note:${action.id}`;
       const gone = new Set(state.comments.filter(c => c.targetId === target).map(c => `comment:${c.id}`));
@@ -79,7 +87,14 @@ const empty = (): State => ({version: 1, notes: [], comments: [], reactions: [],
 function load(): State {
   try {
     const parsed = JSON.parse(localStorage.getItem(KEY) ?? 'null');
-    if (parsed?.version === 1 && ['notes', 'comments', 'reactions'].every(key => Array.isArray(parsed[key]))) return {...empty(), ...parsed};
+    if (parsed?.version === 1 && ['notes', 'comments', 'reactions'].every(key => Array.isArray(parsed[key]))) {
+      const notes = parsed.notes.map((note: Partial<Note>) => {
+        const id = typeof note.id === 'string' && note.id ? note.id : newId();
+        const text = typeof note.text === 'string' ? note.text : '';
+        return {...note, id, text, slug: typeof note.slug === 'string' && note.slug ? note.slug : makeNoteSlug(text, id), pinned: Boolean(note.pinned)};
+      });
+      return {...empty(), ...parsed, notes};
+    }
   } catch { /* start fresh */ }
   return empty();
 }
@@ -94,6 +109,7 @@ type Context = {
   profile: Intro;
   addNote: (text: string) => boolean;
   editNote: (id: string, text: string) => boolean;
+  toggleNotePin: (id: string) => void;
   deleteNote: (id: string) => void;
   addComment: (targetId: string, text: string, parentId?: string) => boolean;
   deleteComment: (id: string) => void;
@@ -116,7 +132,8 @@ export function ProfileProvider({children}: {children: ReactNode}) {
   const addNote = useCallback((text: string) => {
     const value = text.trim().slice(0, LIMITS.note);
     if (!viewer?.isOwner || !value) return false;
-    dispatch({type: 'note/add', note: {id: newId(), text: value, createdAt: new Date().toISOString()}});
+    const id = newId();
+    dispatch({type: 'note/add', note: {id, slug: makeNoteSlug(value, id), text: value, createdAt: new Date().toISOString(), pinned: false}});
     return true;
   }, [viewer]);
 
@@ -128,6 +145,8 @@ export function ProfileProvider({children}: {children: ReactNode}) {
   }, [viewer]);
 
   const deleteNote = useCallback((id: string) => { if (viewer?.isOwner) dispatch({type: 'note/delete', id}); }, [viewer]);
+
+  const toggleNotePin = useCallback((id: string) => { if (viewer?.isOwner) dispatch({type: 'note/pin', id}); }, [viewer]);
 
   const addComment = useCallback((targetId: string, text: string, parentId?: string) => {
     const value = text.trim().slice(0, LIMITS.comment);
@@ -168,8 +187,8 @@ export function ProfileProvider({children}: {children: ReactNode}) {
   const profile = useMemo<Intro>(() => state.intro ?? {headline: owner.headline, location: owner.location, about: owner.about}, [state.intro]);
 
   const value = useMemo<Context>(() => ({
-    state, viewer, profile, addNote, editNote, deleteNote, addComment, deleteComment, react, saveIntro, commentsOf, summaryOf,
-  }), [state, viewer, profile, addNote, editNote, deleteNote, addComment, deleteComment, react, saveIntro, commentsOf, summaryOf]);
+    state, viewer, profile, addNote, editNote, deleteNote, toggleNotePin, addComment, deleteComment, react, saveIntro, commentsOf, summaryOf,
+  }), [state, viewer, profile, addNote, editNote, deleteNote, toggleNotePin, addComment, deleteComment, react, saveIntro, commentsOf, summaryOf]);
 
   return <ProfileContext.Provider value={value}>{children}</ProfileContext.Provider>;
 }

@@ -1,12 +1,12 @@
 //src\profile\Timeline.tsx
 
-import {useId, useMemo, useState, type KeyboardEvent, type ReactNode} from 'react';
-import {Link} from 'react-router-dom';
-import {CalendarDays, Link2, MessageCircle, Pencil, Share2, SmilePlus, StickyNote, ThumbsUp, Trash2} from 'lucide-react';
+import {useEffect, useId, useMemo, useState, type KeyboardEvent, type ReactNode} from 'react';
+import {Link, useParams} from 'react-router-dom';
+import {CalendarDays, Link2, MessageCircle, Pencil, Pin, Share2, SmilePlus, StickyNote, ThumbsUp, Trash2} from 'lucide-react';
 import {posts, type BlogPost} from '../../blogData';
 import {events} from '../../data';
 import {owner} from './profileData';
-import {LIMITS, reactionMeta, reactionTypes, useProfile, type Comment, type Note, type ReactionType} from './ProfileProvider';
+import {LIMITS, makeNoteSlug, notePath, noteTitle, ProfileProvider, reactionMeta, reactionTypes, useProfile, type Comment, type Note, type ReactionType} from './ProfileProvider';
 import {signInPath} from './profileSession';
 import {Avatar, Card, ConfirmModal, ReadMore, cx, timeAgo} from './ui';
 
@@ -25,6 +25,11 @@ const UNDATED = -1e15;
 const articleTime = (post: Article) => { const t = post.publishedAt ? Date.parse(post.publishedAt) : NaN; return Number.isFinite(t) ? t : UNDATED; };
 const eventTime = (event: EventItem) => { const year = Number(event.year); return Number.isFinite(year) ? Date.UTC(year, 0, 1) : UNDATED; };
 const byDate = (a: Comment, b: Comment) => a.createdAt.localeCompare(b.createdAt);
+const itemOrder = (a: Item, b: Item) => {
+  const pinnedA = a.kind === 'note' && a.note.pinned ? 1 : 0;
+  const pinnedB = b.kind === 'note' && b.note.pinned ? 1 : 0;
+  return pinnedB - pinnedA || b.at - a.at;
+};
 
 /* ---------- shared pieces ---------- */
 
@@ -110,9 +115,9 @@ function CommentSection({targetId}: {targetId: string}) {
 
 /* ---------- reactions & actions ---------- */
 
-function Engagement({targetId, anchor}: {targetId: string; anchor: string}) {
+function Engagement({targetId, anchor, expanded = false, sharePath}: {targetId: string; anchor: string; expanded?: boolean; sharePath?: string}) {
   const {viewer, summaryOf, commentsOf, react} = useProfile();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(expanded);
   const [picker, setPicker] = useState(false);
   const [prompt, setPrompt] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -120,12 +125,10 @@ function Engagement({targetId, anchor}: {targetId: string; anchor: string}) {
   const summary = summaryOf(targetId);
   const commentCount = commentsOf(targetId).length;
   const mine = summary.mine;
-  const top = reactionTypes.filter(type => summary.counts[type]).sort((a, b) => (summary.counts[b] ?? 0) - (summary.counts[a] ?? 0)).slice(0, 3);
-
   const choose = (type: ReactionType) => { react(targetId, mine === type ? null : type); setPicker(false); };
   const share = async () => {
     try {
-      await navigator.clipboard.writeText(`${window.location.origin}/profile#${anchor}`);
+      await navigator.clipboard.writeText(`${window.location.origin}${sharePath ?? `/profile#${anchor}`}`);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     } catch { /* clipboard unavailable */ }
@@ -134,15 +137,8 @@ function Engagement({targetId, anchor}: {targetId: string; anchor: string}) {
   const actionCls = 'flex flex-1 items-center justify-center gap-2 rounded-lg px-2 py-2.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-100 sm:text-[13px]';
 
   return <div className="mt-3">
-    {(summary.total > 0 || commentCount > 0) && <div className="flex items-center justify-between pb-2 text-xs text-slate-500">
-      <span className="flex items-center gap-1.5">
-        {top.length > 0 && <span className="flex -space-x-1" aria-hidden="true">{top.map(type => <span key={type} className="grid h-5 w-5 place-items-center rounded-full border border-white bg-slate-100 text-[11px]">{reactionMeta[type].emoji}</span>)}</span>}
-        {summary.total > 0 && <span>{summary.total} {summary.total === 1 ? 'reaction' : 'reactions'}</span>}
-      </span>
-      {commentCount > 0 && <button type="button" onClick={() => setOpen(true)} className="hover:text-[var(--brand-primary)] hover:underline">{commentCount} {commentCount === 1 ? 'comment' : 'comments'}</button>}
-    </div>}
-
-    <div className="relative flex items-center border-t border-slate-100 pt-1">
+    <div className="relative flex items-center gap-1 border-t border-slate-100 pt-1">
+      <div className="relative flex min-w-0 flex-1 items-center">
       {picker && <div role="group" aria-label="Choose a reaction" onKeyDown={event => event.key === 'Escape' && setPicker(false)}
         className="absolute bottom-full left-0 z-10 mb-2 flex gap-1 rounded-full border border-slate-200 bg-white p-1.5 shadow-lg">
         {reactionTypes.map(type => <button key={type} type="button" aria-label={reactionMeta[type].label} aria-pressed={mine === type} onClick={() => choose(type)}
@@ -150,10 +146,12 @@ function Engagement({targetId, anchor}: {targetId: string; anchor: string}) {
       </div>}
       <button type="button" aria-pressed={Boolean(mine)} onClick={() => viewer ? react(targetId, mine ? null : 'like') : setPrompt(true)}
         className={cx(actionCls, mine && 'text-[var(--brand-primary)]')}>
-        {mine ? <span aria-hidden="true">{reactionMeta[mine].emoji}</span> : <ThumbsUp size={16} aria-hidden="true"/>}{mine ? reactionMeta[mine].label : 'Like'}
+        {mine ? <span aria-hidden="true">{reactionMeta[mine].emoji}</span> : <ThumbsUp size={16} aria-hidden="true"/>}
+        <span>{mine ? reactionMeta[mine].label : 'Like'}{summary.total > 0 && <span className="ml-1 text-slate-400">{summary.total}</span>}</span>
       </button>
       <button type="button" aria-label="Choose a reaction" aria-expanded={picker} onClick={() => viewer ? setPicker(v => !v) : setPrompt(true)} className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-slate-500 hover:bg-slate-100"><SmilePlus size={16}/></button>
-      <button type="button" aria-expanded={open} onClick={() => setOpen(v => !v)} className={actionCls}><MessageCircle size={16} aria-hidden="true"/>Comment</button>
+      </div>
+      <button type="button" aria-expanded={open} onClick={() => setOpen(v => !v)} className={actionCls}><MessageCircle size={16} aria-hidden="true"/>Comment{commentCount > 0 && <span className="text-slate-400">{commentCount}</span>}</button>
       <button type="button" onClick={share} className={actionCls}>{copied ? <Link2 size={16} aria-hidden="true"/> : <Share2 size={16} aria-hidden="true"/>}<span role="status">{copied ? 'Link copied' : 'Share'}</span></button>
     </div>
 
@@ -180,15 +178,17 @@ function CardShell({anchor, label, at, actions, children}: {anchor: string; labe
   </article>;
 }
 
-function NoteCard({note}: {note: Note}) {
-  const {viewer, editNote, deleteNote} = useProfile();
+function NoteCard({note, detail = false}: {note: Note; detail?: boolean}) {
+  const {viewer, editNote, deleteNote, toggleNotePin} = useProfile();
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(note.text);
   const [deleting, setDeleting] = useState(false);
   const canEdit = Boolean(viewer?.isOwner);
   const anchor = `note-${note.id}`;
+  const path = notePath({slug: note.slug || makeNoteSlug(note.text, note.id)});
 
   return <CardShell anchor={anchor} label={note.editedAt ? 'Note · edited' : 'Note'} at={note.createdAt} actions={canEdit && !editing && <div className="flex gap-1">
+    <button type="button" aria-label={note.pinned ? 'Unpin note' : 'Pin note'} aria-pressed={Boolean(note.pinned)} onClick={() => toggleNotePin(note.id)} className={cx('grid h-8 w-8 place-items-center rounded-lg transition hover:bg-slate-100', note.pinned ? 'text-[var(--brand-primary)]' : 'text-slate-400 hover:text-slate-700')}><Pin size={15} fill={note.pinned ? 'currentColor' : 'none'}/></button>
     <button type="button" aria-label="Edit note" onClick={() => {setDraft(note.text); setEditing(true);}} className="grid h-8 w-8 place-items-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700"><Pencil size={15}/></button>
     <button type="button" aria-label="Delete note" onClick={() => setDeleting(true)} className="grid h-8 w-8 place-items-center rounded-lg text-slate-400 hover:bg-rose-50 hover:text-rose-600"><Trash2 size={15}/></button>
   </div>}>
@@ -202,12 +202,59 @@ function NoteCard({note}: {note: Note}) {
           <button type="button" onClick={() => setEditing(false)} className="rounded-full px-3 py-1.5 text-xs font-semibold text-slate-500 hover:bg-slate-100">Cancel</button>
         </div>
       </form>
-      : <ReadMore text={note.text} className="mt-3 text-sm leading-6 text-slate-800"/>}
-    <Engagement targetId={`note:${note.id}`} anchor={anchor}/>
+      : <>
+        {note.pinned && <span className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[var(--brand-tint)] px-2.5 py-1 text-[11px] font-semibold text-[var(--brand-primary)]"><Pin size={12} fill="currentColor" aria-hidden="true"/>Pinned</span>}
+        {detail && <h1 className="mt-3 font-display text-2xl font-bold tracking-tight text-slate-900">{noteTitle(note)}</h1>}
+        <ReadMore text={note.text} className={cx('text-sm leading-6 text-slate-800', !detail && 'mt-3')}/>
+        {!detail && <Link to={path} className="mt-3 inline-flex text-xs font-semibold text-[var(--brand-primary)] hover:underline">Open note</Link>}
+      </>}
+    <Engagement targetId={`note:${note.id}`} anchor={anchor} expanded={detail} sharePath={path}/>
     <ConfirmModal open={deleting} onClose={() => setDeleting(false)} title="Delete this note?" confirmLabel="Delete note" onConfirm={() => deleteNote(note.id)}>
       <p>This also removes its comments and reactions. It can’t be undone.</p>
     </ConfirmModal>
   </CardShell>;
+}
+
+function NoteDetailView() {
+  const {slug = ''} = useParams();
+  const {state} = useProfile();
+  const note = state.notes.find(item => (item.slug || makeNoteSlug(item.text, item.id)) === slug);
+  const description = note?.text.replace(/\s+/g, ' ').trim().slice(0, 160) ?? '';
+
+  useEffect(() => {
+    const previousTitle = document.title;
+    const nextTitle = note ? `${noteTitle(note)} | ${owner.name}` : `Note not found | ${owner.name}`;
+    document.title = nextTitle;
+
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="description"]') ?? Object.assign(document.createElement('meta'), {name: 'description'});
+    const createdMeta = !meta.parentNode;
+    const previousDescription = meta.getAttribute('content');
+    if (createdMeta) document.head.appendChild(meta);
+    if (description) meta.setAttribute('content', description);
+
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]') ?? Object.assign(document.createElement('link'), {rel: 'canonical'});
+    const createdCanonical = !canonical.parentNode;
+    const previousCanonical = canonical.getAttribute('href');
+    if (createdCanonical) document.head.appendChild(canonical);
+    if (note) canonical.setAttribute('href', `${window.location.origin}${notePath(note)}`);
+
+    return () => {
+      document.title = previousTitle;
+      if (previousDescription === null) meta.removeAttribute('content'); else meta.setAttribute('content', previousDescription);
+      if (createdMeta) meta.remove();
+      if (previousCanonical === null) canonical.removeAttribute('href'); else canonical.setAttribute('href', previousCanonical);
+      if (createdCanonical) canonical.remove();
+    };
+  }, [description, note]);
+
+  if (!note) return <div className="bg-[var(--brand-surface)]"><div className="mx-auto max-w-3xl px-4 py-16 sm:px-6"><Link to="/profile" className="text-sm font-semibold text-[var(--brand-primary)] hover:underline">Back to profile</Link><div className="mt-6 rounded-xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center"><h1 className="font-display text-2xl font-bold text-slate-900">Note not found</h1><p className="mt-2 text-sm text-slate-500">This note may have been removed or is not available in this browser.</p></div></div></div>;
+
+  const schema = {'@context': 'https://schema.org', '@type': 'Article', headline: noteTitle(note), description, datePublished: note.createdAt, dateModified: note.editedAt ?? note.createdAt, author: { '@type': 'Person', name: owner.name, url: owner.website }, mainEntityOfPage: `${window.location.origin}${notePath(note)}`};
+  return <div className="bg-[var(--brand-surface)]"><script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(schema)}}/><div className="mx-auto max-w-3xl px-4 py-6 sm:px-6 lg:py-8"><Link to="/profile" className="text-sm font-semibold text-[var(--brand-primary)] hover:underline">Back to profile</Link><div className="mt-5"><NoteCard note={note} detail/></div></div></div>;
+}
+
+export function ProfileNotePage() {
+  return <ProfileProvider><NoteDetailView/></ProfileProvider>;
 }
 
 function ArticleCard({post}: {post: Article}) {
@@ -274,12 +321,12 @@ export default function Timeline({postsOnly = false}: {postsOnly?: boolean}) {
 
   const feed = useMemo<Item[]>(() => {
     const articles = (posts as Article[]).map((post): Item => ({kind: 'article', key: `article-${post.slug}`, targetId: `article:${post.slug}`, at: articleTime(post), post}));
-    if (postsOnly) return articles.sort((a, b) => b.at - a.at);
+    if (postsOnly) return articles.sort(itemOrder);
     return [
       ...state.notes.map((note): Item => ({kind: 'note', key: `note-${note.id}`, targetId: `note:${note.id}`, at: Date.parse(note.createdAt), note})),
       ...articles,
       ...events.map((event): Item => ({kind: 'event', key: `event-${event.title}`, targetId: `event:${event.title}`, at: eventTime(event), event})),
-    ].sort((a, b) => b.at - a.at);
+    ].sort(itemOrder);
   }, [postsOnly, state.notes]);
 
   const counts: Record<Filter, number> = {

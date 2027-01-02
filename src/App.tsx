@@ -20,6 +20,7 @@ import HomeIntroduction from './components/HomeIntroduction';
 import profilePortrait from '../my profile/images/IMG-20190225-WA0024.jpg';
 import {Community} from './components/ExplorePages';
 import ProfilePage from './components/profile/ProfilePage';
+import {ProfileNotePage} from './components/profile/Timeline';
 import BlogPage from './components/blog/BlogPage';
 import BlogPostPage from './components/blog/BlogPostPage';
 import Hero from './components/Hero';
@@ -84,6 +85,7 @@ export default function App(){
         <Route path="/" element={<Home/>}/>
         <Route path="/about" element={<About/>}/>
         <Route path="/profile" element={<ProfilePage/>}/>
+        <Route path="/profile/notes/:slug" element={<ProfileNotePage/>}/>
         <Route path="/software" element={<Navigate to="/software-development" replace/>}/>
         <Route path="/software/projects" element={<Navigate to="/software-development/projects" replace/>}/>
         <Route path="/software/projects/:slug" element={<LegacySoftwareProjectRedirect/>}/>
